@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('posts', function (Blueprint $table) {
+            $table->id('post_id', 10)->primary();
+
+            $table->string('user_id', 10);
+            $table->string('competition_id', 10);
+
+            $table->integer('quota');
+            $table->integer('filled_quota')->default(0);
+            $table->date('deadline');
+            $table->date('post_date');
+            $table->text('description');
+            $table->timestamps();
+            $table->softDeletes();
+
+            $table->foreign('user_id')->references('user_id')->on('users');
+            $table->foreign('competition_id')->references('competition_id')->on('competitions');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('posts');
+    }
+};
