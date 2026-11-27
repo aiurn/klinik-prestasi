@@ -139,7 +139,7 @@
                 </div>
 
                 <div class="card-footer">
-                    <a href="{{ route('posts.show', $post->post_id) }}" class="btn btn-sm btn-secondary me-2">
+                    <a href="{{ route('posts.index') }}" class="btn btn-sm btn-secondary me-2">
                         <i class="fa fa-arrow-left me-2"></i> Kembali
                     </a>
 
