@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CompetitionController;
 use App\Http\Controllers\FacultyController;
+use App\Http\Controllers\MajorController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -12,3 +13,4 @@ Route::get('/', function () {
 
 Route::resource('competitions', CompetitionController::class);
 Route::resource('faculties', FacultyController::class);
+Route::resource('majors', MajorController::class);
