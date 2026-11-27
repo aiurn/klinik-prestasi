@@ -22,7 +22,9 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-3">
-                                <label for="competition_name" class="form-label">Competition Name</label>
+                                <label for="competition_name" class="form-label">
+                                    Competition Name <span class="text-danger">*</span>
+                                </label>
                                 <input type="text"
                                     class="form-control @error('competition_name') is-invalid @enderror"
                                     id="competition_name"
@@ -35,7 +37,9 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="year" class="form-label">Year</label>
+                                <label for="year" class="form-label">
+                                    Year <span class="text-danger">*</span>
+                                </label>
                                 <input type="number"
                                     class="form-control @error('year') is-invalid @enderror"
                                     id="year"
@@ -48,7 +52,9 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="organizing_institution" class="form-label">Organizing Institution</label>
+                                <label for="organizing_institution" class="form-label">
+                                    Organizing Institution <span class="text-danger">*</span>
+                                </label>
                                 <input type="text"
                                     class="form-control @error('organizing_institution') is-invalid @enderror"
                                     id="organizing_institution"
@@ -61,7 +67,9 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="cluster" class="form-label">Cluster</label>
+                                <label for="cluster" class="form-label">
+                                    Cluster <span class="text-danger">*</span>
+                                </label>
                                 <input type="text"
                                     class="form-control @error('cluster') is-invalid @enderror"
                                     id="cluster"

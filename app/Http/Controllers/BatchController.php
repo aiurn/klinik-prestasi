@@ -35,10 +35,10 @@ class BatchController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'year' => 'required',
+            'year' => 'required|integer|between:2000,2100',
             'cabinet' => 'required',
-            'schedule_open' => 'required|date',
-            'schedule_close' => 'required|date|after:schedule_open',
+            'schedule_open' => 'required|date|after_or_equal:2000-01-01|before:2100-01-01',
+            'schedule_close' => 'required|date|after:schedule_open|after_or_equal:2000-01-01|before:2100-01-01',
         ]);
 
         DB::beginTransaction();
@@ -90,10 +90,10 @@ class BatchController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'year' => 'required',
+            'year' => 'required|integer|between:2000,2100',
             'cabinet' => 'required',
-            'schedule_open' => 'required|date',
-            'schedule_close' => 'required|date|after:schedule_open',
+            'schedule_open' => 'required|date|after_or_equal:2000-01-01|before:2100-01-01',
+            'schedule_close' => 'required|date|after:schedule_open|after_or_equal:2000-01-01|before:2100-01-01',
         ]);
 
         DB::beginTransaction();

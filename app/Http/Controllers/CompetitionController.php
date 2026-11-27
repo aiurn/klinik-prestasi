@@ -37,7 +37,7 @@ class CompetitionController extends Controller
     {
         $request->validate([
             'competition_name' => 'required',
-            'year' => 'required|integer',
+            'year' => 'required|integer|between:2000,2100',
             'organizing_institution' => 'required',
             'cluster' => 'required',
             'guidebook_link' => 'nullable|url',
@@ -94,7 +94,7 @@ class CompetitionController extends Controller
     {
         $request->validate([
             'competition_name' => 'required',
-            'year' => 'required|integer',
+            'year' => 'required|integer|between:2000,2100',
             'organizing_institution' => 'required',
             'cluster' => 'required',
             'guidebook_link' => 'nullable|url',

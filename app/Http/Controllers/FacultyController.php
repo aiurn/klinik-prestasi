@@ -28,7 +28,7 @@ class FacultyController extends Controller
     {
         $request->validate([
             'code' => 'required|max:3|unique:faculties,code',
-            'name' => 'required',
+            'name' => 'required|unique:faculties,name',
         ]);
 
         DB::beginTransaction();
@@ -73,7 +73,7 @@ class FacultyController extends Controller
         
         $request->validate([
             'code' => "required|max:3|unique:faculties,code,$faculty->faculty_id,faculty_id",
-            'name' => 'required',
+            'name' => 'required|unique:faculties,name,$faculty->faculty_id,faculty_id',
         ]);
 
         DB::beginTransaction();
