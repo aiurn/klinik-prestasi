@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Competition;
 use App\Models\Post;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
 class PostController extends Controller
@@ -12,7 +15,10 @@ class PostController extends Controller
      */
     public function index()
     {
-        //
+        $data['page_title'] = 'Post';
+        $data['posts'] = Post::with(['user', 'competition'])->get();
+
+        return view('posts.index', $data);
     }
 
     /**
@@ -20,7 +26,7 @@ class PostController extends Controller
      */
     public function create()
     {
-        //
+        // emg dikosongin
     }
 
     /**
@@ -34,32 +40,86 @@ class PostController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Post $post)
+    public function show($id)
     {
-        //
+        $data['post'] = Post::with(['user', 'competition'])
+            ->findOrFail($id);
+
+        $data['page_title'] = 'Show Post';
+
+        return view('posts.show', $data);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Post $post)
+    public function edit(string $id)
     {
-        //
+        $data['post'] = Post::findOrFail($id);
+        $data['users'] = User::all();
+        $data['competitions'] = Competition::all();
+        $data['page_title'] = 'Edit Post';
+
+        return view('posts.edit', $data);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Post $post)
+    public function update(Request $request, $id)
     {
-        //
+        $post = Post::findOrFail($id);
+
+        $request->validate([
+            'user_id' => 'required|exists:users,user_id',
+            'competition_id' => 'required|exists:competitions,competition_id',
+            'quota' => 'required|integer|min:1',
+            'filled_quota' => 'required|integer|min:0|lte:quota',
+            'post_date' => 'required|date',
+            'deadline' => 'required|date|after:post_date',
+            'description' => 'required',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $post->user_id = $request->user_id;
+            $post->competition_id = $request->competition_id;
+            $post->quota = $request->quota;
+            $post->filled_quota = $request->filled_quota;
+            $post->deadline = $request->deadline;
+            $post->post_date = $request->post_date;
+            $post->description = $request->description;
+            $post->save();
+
+            DB::commit();
+
+            return redirect()->route('posts.show', $post->post_id)
+                ->with('success', 'Post edited successfully');
+        } catch (\Throwable $th) {
+            DB::rollBack();
+
+            return redirect()->back()->with('failed', $th->getMessage());
+        }
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Post $post)
+    public function destroy($id)
     {
-        //
+        DB::beginTransaction();
+
+        try {
+            $post = Post::find($id);
+            $post->delete();
+
+            DB::commit();
+
+            return response()->json(['success' => true]);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+
+            return response()->json(['success' => false]);
+        }
     }
 }
