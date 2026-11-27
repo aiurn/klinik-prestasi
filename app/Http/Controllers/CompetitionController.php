@@ -13,7 +13,7 @@ class CompetitionController extends Controller
      */
     public function index()
     {
-        $data['page_title'] = 'Competition List';
+        $data['page_title'] = 'Competition';
 
         $data['competitions'] = Competition::orderBy('competition_name', 'asc')->get();
 
