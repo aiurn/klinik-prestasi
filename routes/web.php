@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\BatchController;
 use App\Http\Controllers\CompetitionController;
 use App\Http\Controllers\FacultyController;
 use App\Http\Controllers\MajorController;
+use App\Http\Controllers\MentorController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -14,3 +16,5 @@ Route::get('/', function () {
 Route::resource('competitions', CompetitionController::class);
 Route::resource('faculties', FacultyController::class);
 Route::resource('majors', MajorController::class);
+Route::resource('batches', BatchController::class);
+Route::resource('mentors', MentorController::class);
