@@ -31,7 +31,7 @@ class UserController extends Controller
         $data['page_title'] = 'Create User';
         $data['batches'] = Batch::all();
         $data['faculties'] = Faculty::all();
-        $data['majors'] = Major::all();
+        // $data['majors'] = Major::all();
 
         return view('users.create', $data);
     }
@@ -41,10 +41,7 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
         $request->validate([
-            'code' => 'required|string|max:15|unique:users,code',
-
             'batch_id' => 'required|exists:batches,batch_id',
             'faculty_id' => 'required|exists:faculties,faculty_id',
             'major_id' => 'required|exists:majors,major_id',
@@ -53,7 +50,7 @@ class UserController extends Controller
             'username' => 'required|string|max:50|unique:users,username',
             'email' => 'required|string|email|max:254|unique:users,email',
             'nim' => 'required|string|max:20|unique:users,nim',
-            'password' => 'required|string|min:8|max:255',
+            'password' => 'required|string|min:8|max:255|confirmed',
             'portfolio' => 'nullable|string',
         ]);
 
@@ -61,7 +58,10 @@ class UserController extends Controller
 
         try {
             $user = new User();
-            $user->code = $request->code;
+
+            // Generate Student Code berdasarkan Batch
+            $user->code = $this->generateStudentCode($request->batch_id);
+
             $user->batch_id = $request->batch_id;
             $user->faculty_id = $request->faculty_id;
             $user->major_id = $request->major_id;
@@ -71,6 +71,7 @@ class UserController extends Controller
             $user->nim = $request->nim;
             $user->password = $request->password;
             $user->portfolio = $request->portfolio;
+
             $user->save();
 
             DB::commit();
@@ -81,7 +82,10 @@ class UserController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
 
-            return back()->with('error', 'Failed to add user.');
+            report($e);
+
+            return back()->withInput()
+                ->with('error', 'Failed to add user.');
         }
     }
 
@@ -197,5 +201,35 @@ class UserController extends Controller
                 'message' => 'Failed to delete student.',
             ]);
         }
+    }
+
+    public function getMajors($faculty_id)
+    {
+        $majors = Major::where('faculty_id', $faculty_id)
+            ->select('major_id', 'name')
+            ->get();
+
+        return response()->json($majors);
+    }
+
+    private function generateStudentCode($batch_id)
+    {
+        $batch = Batch::findOrFail($batch_id);
+
+        $totalUsers = User::withTrashed()
+            ->where('batch_id', $batch_id)
+            ->count();
+
+        $yearCode = $batch->year - 2002;
+        $sequence = $totalUsers + 1;
+
+        return 'F' . sprintf('%02d', $yearCode) . sprintf('%05d', $sequence);
+    }
+
+    public function getNextCode($batch_id)
+    {
+        return response()->json([
+            'code' => $this->generateStudentCode($batch_id),
+        ]);
     }
 }

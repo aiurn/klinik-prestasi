@@ -26,14 +26,12 @@
                                     Student Code <span class="text-danger">*</span>
                                 </label>
                                 <input type="text"
-                                    class="form-control @error('code') is-invalid @enderror"
+                                    class="form-control"
                                     id="code"
                                     name="code"
                                     value="{{ old('code') }}"
-                                    placeholder="Input Student Code...">
-                                @error('code')
-                                    <span class="text-danger">{{ $message }}</span>
-                                @enderror
+                                    placeholder="Select Batch to generate Student Code..."
+                                    readonly>
                             </div>
 
                             <div class="mb-3">
@@ -115,7 +113,7 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="faculty_id" class="form-label">Faculty <span class="text-danger">*</span></label>
+                                <label for="faculty_id" class="form-label">Faculty</label>
                                 <select class="form-select @error('faculty_id') is-invalid @enderror"
                                     id="faculty_id"
                                     name="faculty_id">
@@ -133,17 +131,12 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="major_id" class="form-label">Major <span class="text-danger">*</span></label>
+                                <label for="major_id" class="form-label">Major</label>
                                 <select class="form-select @error('major_id') is-invalid @enderror"
                                     id="major_id"
-                                    name="major_id">
+                                    name="major_id"
+                                    disabled>
                                     <option value="" selected disabled>-- Select Major --</option>
-                                    @foreach ($majors as $major)
-                                        <option value="{{ $major->major_id }}"
-                                            {{ old('major_id') == $major->major_id ? 'selected' : '' }}>
-                                            {{ $major->name }}
-                                        </option>
-                                    @endforeach
                                 </select>
                                 @error('major_id')
                                     <span class="text-danger">{{ $message }}</span>
@@ -162,6 +155,18 @@
                                 @error('password')
                                     <span class="text-danger">{{ $message }}</span>
                                 @enderror
+                            </div>
+
+                            <div class="mb-3" id="password-confirmation-group"
+                                style="{{ old('password') ? '' : 'display: none;' }}">
+                                <label for="password_confirmation" class="form-label">
+                                    Confirm Password
+                                </label>
+                                <input type="password"
+                                    class="form-control"
+                                    id="password_confirmation"
+                                    name="password_confirmation"
+                                    placeholder="Confirm Password...">
                             </div>
 
                             <div class="mb-3">
@@ -195,4 +200,85 @@
 @endsection
 
 @push('scripts')
+    <script>
+        $(document).ready(function () {
+            const facultySelect = $('#faculty_id');
+            const majorSelect = $('#major_id');
+
+            const oldMajorId = @json(old('major_id'));
+
+            function loadMajors(facultyId, selectedMajorId = null) {
+                majorSelect.empty();
+                majorSelect.append('<option value="" selected disabled>-- Select Major --</option>');
+
+                if (!facultyId) {
+                    majorSelect.prop('disabled', true);
+                    return;
+                }
+
+                majorSelect.prop('disabled', true);
+
+                $.ajax({
+                    url: "{{ route('users.majors', ':faculty_id') }}".replace(':faculty_id', facultyId),
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function (majors) {
+                        $.each(majors, function (key, major) {
+                            const selected = major.major_id == selectedMajorId ? 'selected' : '';
+
+                            majorSelect.append(
+                                `<option value="${major.major_id}" ${selected}>${$('<div>').text(major.name).html()}</option>`
+                            );
+                        });
+
+                        majorSelect.prop('disabled', false);
+                    },
+                    error: function () {
+                        majorSelect.prop('disabled', true);
+                        alert('Failed to load majors. Please try again.');
+                    }
+                });
+            }
+
+            facultySelect.on('change', function () {
+                const facultyId = $(this).val();
+
+                loadMajors(facultyId);
+            });
+
+            // Restore major selection after validation fails.
+            if (facultySelect.val()) {
+                loadMajors(facultySelect.val(), oldMajorId);
+            }
+
+            $('#password').on('input', function() {
+                if ($(this).val().length > 0) {
+                    $('#password-confirmation-group').slideDown();
+                } else {
+                    $('#password-confirmation-group').slideUp();
+                    $('#password_confirmation').val('');
+                }
+            });
+
+            $('#batch_id').on('change', function () {
+                const batchId = $(this).val();
+                const codeInput = $('#code');
+
+                codeInput.val('Generating...');
+
+                $.ajax({
+                    url: "{{ route('users.next-code', ':batch_id') }}".replace(':batch_id', batchId),
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function (response) {
+                        codeInput.val(response.code);
+                    },
+                    error: function () {
+                        codeInput.val('');
+                        alert('Failed to generate Student Code. Please try again.');
+                    }
+                });
+            });
+        });
+    </script>
 @endpush
