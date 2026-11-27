@@ -25,7 +25,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('nim', 20)->unique();
             $table->string('password', 255);
-            $table->text('protofilio')->nullable();
+            $table->text('portfolio')->nullable();
             $table->rememberToken();
             $table->timestamps();
             $table->softDeletes();
