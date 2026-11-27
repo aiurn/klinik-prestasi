@@ -14,7 +14,7 @@ class Response extends Model
 
     public $incrementing = true;
     protected $keyType = 'int';
-    
+
     protected $fillable = [
         'post_id',
         'role_requirement_id',
@@ -22,4 +22,19 @@ class Response extends Model
         'response_date',
         'status',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id', 'user_id');
+    }
+
+    public function post()
+    {
+        return $this->belongsTo(Post::class, 'post_id', 'post_id');
+    }
+
+    public function roleRequirement()
+    {
+        return $this->belongsTo(RoleRequirement::class, 'role_requirement_id', 'role_requirement_id');
+    }
 }

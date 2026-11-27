@@ -64,4 +64,14 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Major::class, 'major_id', 'major_id');
     }
+
+    public function posts()
+    {
+        return $this->hasMany(Post::class, 'user_id', 'user_id');
+    }
+
+    public function responses()
+    {
+        return $this->hasMany(Response::class, 'user_id', 'user_id');
+    }
 }

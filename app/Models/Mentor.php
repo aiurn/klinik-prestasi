@@ -14,10 +14,15 @@ class Mentor extends Model
 
     public $incrementing = true;
     protected $keyType = 'int';
-    
+
     protected $fillable = [
         'name',
         'phone_number',
         'email',
     ];
+
+    public function mentoringRequests()
+    {
+        return $this->hasMany(MentoringRequest::class, 'mentor_id', 'mentor_id');
+    }
 }

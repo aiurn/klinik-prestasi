@@ -14,9 +14,14 @@ class Major extends Model
 
     public $incrementing = true;
     protected $keyType = 'int';
-    
+
     protected $fillable = [
         'code',
         'name',
     ];
+
+    public function users()
+    {
+        return $this->hasMany(User::class, 'major_id', 'major_id');
+    }
 }

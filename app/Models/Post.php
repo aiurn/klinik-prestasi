@@ -14,7 +14,7 @@ class Post extends Model
 
     public $incrementing = true;
     protected $keyType = 'int';
-    
+
     protected $fillable = [
         'user_id',
         'competition_id',
@@ -24,4 +24,34 @@ class Post extends Model
         'post_date',
         'description',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id', 'user_id');
+    }
+
+    public function competition()
+    {
+        return $this->belongsTo(Competition::class, 'competition_id', 'competition_id');
+    }
+
+    public function roleRequirements()
+    {
+        return $this->hasMany(RoleRequirement::class, 'post_id', 'post_id');
+    }
+
+    public function responses()
+    {
+        return $this->hasMany(Response::class, 'post_id', 'post_id');
+    }
+
+    public function teams()
+    {
+        return $this->hasMany(Team::class, 'post_id', 'post_id');
+    }
+
+    public function teamMembers()
+    {
+        return $this->hasMany(TeamMember::class, 'post_id', 'post_id');
+    }
 }

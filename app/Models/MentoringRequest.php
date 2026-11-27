@@ -14,7 +14,7 @@ class MentoringRequest extends Model
 
     public $incrementing = true;
     protected $keyType = 'int';
-    
+
     protected $fillable = [
         'team_id',
         'mentor_id',
@@ -24,4 +24,29 @@ class MentoringRequest extends Model
         'mentoring_status',
         'notes',
     ];
+
+    public function team()
+    {
+        return $this->belongsTo(Team::class, 'team_id', 'team_id');
+    }
+
+    public function mentor()
+    {
+        return $this->belongsTo(Mentor::class, 'mentor_id', 'mentor_id');
+    }
+
+    public function batch()
+    {
+        return $this->belongsTo(Batch::class, 'batch_id', 'batch_id');
+    }
+
+    public function brainstorming()
+    {
+        return $this->hasOne(Brainstorming::class, 'mentoring_request_id', 'mentoring_request_id');
+    }
+
+    public function workReview()
+    {
+        return $this->hasOne(WorkReview::class, 'mentoring_request_id', 'mentoring_request_id');
+    }
 }

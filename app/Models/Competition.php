@@ -14,7 +14,7 @@ class Competition extends Model
 
     public $incrementing = true;
     protected $keyType = 'int';
-    
+
     protected $fillable = [
         'competition_name',
         'year',
@@ -22,4 +22,14 @@ class Competition extends Model
         'cluster',
         'guidebook_link',
     ];
+
+    public function posts()
+    {
+        return $this->hasMany(Post::class, 'competition_id', 'competition_id');
+    }
+
+    public function teams()
+    {
+        return $this->hasMany(Team::class, 'competition_id', 'competition_id');
+    }
 }

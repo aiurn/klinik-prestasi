@@ -12,10 +12,15 @@ class WorkReview extends Model
     protected $table = "work_reviews";
     protected $primaryKey = 'mentoring_request_id';
 
-    public $incrementing = true;
+    public $incrementing = false;
     protected $keyType = 'int';
-    
+
     protected $fillable = [
         'work_link',
     ];
+
+    public function mentoringRequest()
+    {
+        return $this->belongsTo(MentoringRequest::class, 'mentoring_request_id', 'mentoring_request_id');
+    }
 }

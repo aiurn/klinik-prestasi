@@ -14,11 +14,21 @@ class Batch extends Model
 
     public $incrementing = true;
     protected $keyType = 'int';
-    
+
     protected $fillable = [
         'year',
         'cabinet',
         'schedule_open',
         'schedule_close'
     ];
+
+    public function users()
+    {
+        return $this->hasMany(User::class, 'batch_id', 'batch_id');
+    }
+
+    public function mentoringRequests()
+    {
+        return $this->hasMany(MentoringRequest::class, 'batch_id', 'batch_id');
+    }
 }

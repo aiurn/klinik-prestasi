@@ -14,7 +14,7 @@ class RoleRequirement extends Model
 
     public $incrementing = true;
     protected $keyType = 'int';
-    
+
     protected $fillable = [
         'post_id',
         'required_role',
@@ -22,4 +22,14 @@ class RoleRequirement extends Model
         'slot_status',
         'portfolio_requirement',
     ];
+
+    public function post()
+    {
+        return $this->belongsTo(Post::class, 'post_id', 'post_id');
+    }
+
+    public function responses()
+    {
+        return $this->hasMany(Response::class, 'role_requirement_id', 'role_requirement_id');
+    }
 }

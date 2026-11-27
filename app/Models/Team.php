@@ -14,9 +14,24 @@ class Team extends Model
 
     public $incrementing = true;
     protected $keyType = 'int';
-    
+
     protected $fillable = [
         'competition_id',
         'post_id'
     ];
+
+    public function competition()
+    {
+        return $this->belongsTo(Competition::class, 'competition_id', 'competition_id');
+    }
+
+    public function post()
+    {
+        return $this->belongsTo(Post::class, 'post_id', 'post_id');
+    }
+
+    public function mentoringRequests()
+    {
+        return $this->hasMany(MentoringRequest::class, 'team_id', 'team_id');
+    }
 }

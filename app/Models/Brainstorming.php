@@ -12,11 +12,16 @@ class Brainstorming extends Model
     protected $table = "brainstormings";
     protected $primaryKey = 'mentoring_request_id';
 
-    public $incrementing = true;
+    public $incrementing = false;
     protected $keyType = 'int';
-    
+
     protected $fillable = [
         'mentoring_request_id',
         'topics',
     ];
+
+    public function mentoringRequest()
+    {
+        return $this->belongsTo(MentoringRequest::class, 'mentoring_request_id', 'mentoring_request_id');
+    }
 }

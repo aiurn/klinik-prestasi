@@ -14,7 +14,7 @@ class TeamMember extends Model
 
     public $incrementing = true;
     protected $keyType = 'int';
-    
+
     protected $fillable = [
         'post_id',
         'required_role',
@@ -22,4 +22,9 @@ class TeamMember extends Model
         'slot_status',
         'portfolio_requirement',
     ];
+
+    public function post()
+    {
+        return $this->belongsTo(Post::class, 'post_id', 'post_id');
+    }
 }

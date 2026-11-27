@@ -14,9 +14,14 @@ class Faculty extends Model
 
     public $incrementing = true;
     protected $keyType = 'int';
-    
+
     protected $fillable = [
         'code',
         'name',
     ];
+
+    public function users()
+    {
+        return $this->hasMany(User::class, 'faculty_id', 'faculty_id');
+    }
 }

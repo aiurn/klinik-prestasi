@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('required_role');
             $table->string('required_skill');
             $table->enum('slot_status', ['Open', 'Filled', 'Closed'])->default('Open');
-            $table->string('portfolio_requirement ')->nullable();
+            $table->string('portfolio_requirement')->nullable();
             $table->timestamps();
             $table->softDeletes();
 
