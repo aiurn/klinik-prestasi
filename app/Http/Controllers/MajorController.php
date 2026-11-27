@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Faculty;
 use App\Models\Major;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -14,7 +15,7 @@ class MajorController extends Controller
     public function index()
     {
         $data['page_title'] = 'Major';
-        $data['majors'] = Major::all();
+        $data['majors'] = Major::with('faculty')->get();
 
         return view('majors.index', $data);
     }
@@ -25,6 +26,7 @@ class MajorController extends Controller
     public function create()
     {
         $data['page_title'] = 'Create Major';
+        $data['faculties'] = Faculty::all();
 
         return view('majors.create', $data);
     }
@@ -35,7 +37,7 @@ class MajorController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'code' => 'required',
+            'code' => 'required|string|max:3|unique:majors,code',
             'name' => 'required',
         ]);
 
@@ -45,6 +47,7 @@ class MajorController extends Controller
             $major = new Major();
             $major->code = $request->code;
             $major->name = $request->name;
+            $major->faculty_id = $request->faculty_id;
             $major->save();
 
             DB::commit();
@@ -76,6 +79,7 @@ class MajorController extends Controller
     {
         $data['page_title'] = 'Edit Major';
         $data['major'] = Major::findOrFail($id);
+        $data['faculties'] = Faculty::all();
 
         return view('majors.edit', $data);
     }
@@ -85,17 +89,20 @@ class MajorController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $major = Major::findOrFail($id);
+
         $request->validate([
-            'code' => 'required',
+            'code' => "required|max:3|unique:majors,code,$major->major_id,major_id",
             'name' => 'required',
+            'faculty_id' => 'required',
         ]);
 
         DB::beginTransaction();
 
         try {
-            $major = Major::findOrFail($id);
             $major->code = $request->code;
             $major->name = $request->name;
+            $major->faculty_id = $request->faculty_id;
             $major->save();
 
             DB::commit();

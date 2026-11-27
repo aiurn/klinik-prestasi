@@ -21,7 +21,7 @@ use Illuminate\Notifications\Notifiable;
     'email',
     'nim',
     'password',
-    'protofilio',
+    'portfolio',
 ])]
 
 #[Hidden(['password', 'remember_token'])]

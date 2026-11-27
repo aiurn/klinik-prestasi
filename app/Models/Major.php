@@ -16,6 +16,7 @@ class Major extends Model
     protected $keyType = 'int';
 
     protected $fillable = [
+        'faculty_id',
         'code',
         'name',
     ];
@@ -23,5 +24,9 @@ class Major extends Model
     public function users()
     {
         return $this->hasMany(User::class, 'major_id', 'major_id');
+    }
+    public function faculty()
+    {
+        return $this->belongsTo(Faculty::class, 'faculty_id', 'faculty_id');
     }
 }

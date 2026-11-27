@@ -23,7 +23,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-3">
-                                <label for="code" class="form-label">Faculty Code</label>
+                                <label for="code" class="form-label">Faculty Code <span class="text-danger">*</span></label>
                                 <input type="text"
                                     class="form-control @error('code') is-invalid @enderror"
                                     id="code"
@@ -36,7 +36,7 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="name" class="form-label">Faculty Name</label>
+                                <label for="name" class="form-label">Faculty Name <span class="text-danger">*</span></label>
                                 <input type="text"
                                     class="form-control @error('name') is-invalid @enderror"
                                     id="name"

@@ -24,7 +24,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-3">
-                                <label for="year" class="form-label">Batch Year</label>
+                                <label for="year" class="form-label">Batch Year <span class="text-danger">*</span></label>
                                 <input type="number"
                                     class="form-control @error('year') is-invalid @enderror"
                                     id="year"
@@ -37,7 +37,7 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="cabinet" class="form-label">Cabinet</label>
+                                <label for="cabinet" class="form-label">Cabinet <span class="text-danger">*</span></label>
                                 <input type="text"
                                     class="form-control @error('cabinet') is-invalid @enderror"
                                     id="cabinet"
@@ -50,7 +50,7 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="schedule_open" class="form-label">Schedule Open</label>
+                                <label for="schedule_open" class="form-label">Schedule Open <span class="text-danger">*</span></label>
                                 <input type="date"
                                     class="form-control @error('schedule_open') is-invalid @enderror"
                                     id="schedule_open"
@@ -62,7 +62,7 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="schedule_close" class="form-label">Schedule Close</label>
+                                <label for="schedule_close" class="form-label">Schedule Close <span class="text-danger">*</span></label>
                                 <input type="date"
                                     class="form-control @error('schedule_close') is-invalid @enderror"
                                     id="schedule_close"

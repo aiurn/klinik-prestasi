@@ -27,7 +27,7 @@ class FacultyController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'code' => 'required',
+            'code' => 'required|max:3|unique:faculties,code',
             'name' => 'required',
         ]);
 
@@ -69,15 +69,16 @@ class FacultyController extends Controller
 
     public function update(Request $request, $id)
     {
+        $faculty = Faculty::findOrFail($id);
+        
         $request->validate([
-            'code' => 'required',
+            'code' => "required|max:3|unique:faculties,code,$faculty->faculty_id,faculty_id",
             'name' => 'required',
         ]);
 
         DB::beginTransaction();
 
         try {
-            $faculty = Faculty::findOrFail($id);
             $faculty->code = $request->code;
             $faculty->name = $request->name;
             $faculty->save();

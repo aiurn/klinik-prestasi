@@ -34,6 +34,7 @@
                                     <th>#</th>
                                     <th>Major Code</th>
                                     <th>Major Name</th>
+                                    <th>Faculty</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
@@ -42,10 +43,9 @@
                                 @foreach ($majors as $major)
                                     <tr class="text-center">
                                         <td>{{ $loop->iteration }}</td>
-
                                         <td>{{ $major->code }}</td>
-
                                         <td>{{ $major->name }}</td>
+                                        <td>{{ $major->faculty->name }}</td>
 
                                         <td>
                                             <a href="{{ route('majors.show', $major->major_id) }}"

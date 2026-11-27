@@ -36,8 +36,8 @@ class MentorController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'phone_number' => 'required',
-            'email' => 'required|email',
+            'phone_number' => 'required|unique:mentors,phone_number',
+            'email' => 'required|email|unique:mentors,email',
         ]);
 
         DB::beginTransaction();
@@ -87,16 +87,17 @@ class MentorController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $mentor = Mentor::findOrFail($id);
+
         $request->validate([
             'name' => 'required',
-            'phone_number' => 'required',
-            'email' => 'required|email',
+            'phone_number' => "required|unique:mentors,phone_number,$mentor->mentor_id,mentor_id",
+            'email' => "required|email|unique:mentors,email,$mentor->mentor_id,mentor_id",
         ]);
 
         DB::beginTransaction();
 
         try {
-            $mentor = Mentor::findOrFail($id);
             $mentor->name = $request->name;
             $mentor->phone_number = $request->phone_number;
             $mentor->email = $request->email;

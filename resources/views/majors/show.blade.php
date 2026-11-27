@@ -33,6 +33,14 @@
                                 <div class="text-sm mb-3"
                                     data-bs-toggle="tooltip"
                                     data-bs-placement="left"
+                                    title="Faculty">
+                                    <i class="fa-solid fa-building-columns me-2"></i>
+                                    {{ $major->faculty->name ?? '-' }}
+                                </div>
+
+                                <div class="text-sm mb-3"
+                                    data-bs-toggle="tooltip"
+                                    data-bs-placement="left"
                                     title="Major Code">
                                     <i class="fa-solid fa-hashtag me-2"></i>
                                     {{ $major->code }}

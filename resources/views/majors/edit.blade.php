@@ -23,7 +23,28 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-3">
-                                <label for="code" class="form-label">Major Code</label>
+                                <label for="faculty_id" class="form-label">
+                                    Faculty <span class="text-danger">*</span>
+                                </label>
+                                <select name="faculty_id" id="faculty_id"
+                                    class="form-select @error('faculty_id') is-invalid @enderror">
+                                    <option value="" selected disabled>Select Faculty</option>
+                                    @foreach ($faculties as $faculty)
+                                        <option value="{{ $faculty->faculty_id }}"
+                                            {{ $faculty->faculty_id == old('faculty_id', $major->faculty_id) ? 'selected' : '' }}>
+                                            {{ $faculty->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('faculty_id')
+                                    <span class="text-danger">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="code" class="form-label">
+                                    Major Code <span class="text-danger">*</span>
+                                </label>
                                 <input type="text"
                                     class="form-control @error('code') is-invalid @enderror"
                                     id="code"
@@ -36,7 +57,9 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="name" class="form-label">Major Name</label>
+                                <label for="name" class="form-label">
+                                    Major Name <span class="text-danger">*</span>
+                                </label>
                                 <input type="text"
                                     class="form-control @error('name') is-invalid @enderror"
                                     id="name"

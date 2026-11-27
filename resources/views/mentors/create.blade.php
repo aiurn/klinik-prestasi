@@ -22,7 +22,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-3">
-                                <label for="name" class="form-label">Mentor Name</label>
+                                <label for="name" class="form-label">Mentor Name <span class="text-danger">*</span></label>
                                 <input type="text"
                                     class="form-control @error('name') is-invalid @enderror"
                                     id="name"
@@ -35,7 +35,7 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="phone_number" class="form-label">Phone Number</label>
+                                <label for="phone_number" class="form-label">Phone Number <span class="text-danger">*</span></label>
                                 <input type="text"
                                     class="form-control @error('phone_number') is-invalid @enderror"
                                     id="phone_number"
@@ -48,7 +48,7 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="email" class="form-label">Email</label>
+                                <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
                                 <input type="email"
                                     class="form-control @error('email') is-invalid @enderror"
                                     id="email"

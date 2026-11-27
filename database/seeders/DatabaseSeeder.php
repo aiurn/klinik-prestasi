@@ -55,6 +55,7 @@ class DatabaseSeeder extends Seeder
             */
 
         $major1 = DB::table('majors')->insertGetId([
+            'faculty_id' => $faculty1,
             'code' => 'STK',
             'name' => 'Statistika',
             'created_at' => $now,
@@ -62,6 +63,7 @@ class DatabaseSeeder extends Seeder
         ], 'major_id');
 
         $major2 = DB::table('majors')->insertGetId([
+            'faculty_id' => $faculty2,
             'code' => 'INF',
             'name' => 'Ilmu Komputer',
             'created_at' => $now,
@@ -69,6 +71,7 @@ class DatabaseSeeder extends Seeder
         ], 'major_id');
 
         $major3 = DB::table('majors')->insertGetId([
+            'faculty_id' => $faculty2,
             'code' => 'MNJ',
             'name' => 'Manajemen',
             'created_at' => $now,
