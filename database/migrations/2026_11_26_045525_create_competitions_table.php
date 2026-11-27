@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('competitions', function (Blueprint $table) {
-            $table->id('competition_id')->primary();
+            $table->id('competition_id');
             $table->string('competition_name');
             $table->year('year');
             $table->string('organizing_institution');

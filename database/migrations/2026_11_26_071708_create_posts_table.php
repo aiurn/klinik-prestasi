@@ -12,10 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('posts', function (Blueprint $table) {
-            $table->id('post_id', 10)->primary();
+            $table->id('post_id');
 
-            $table->string('user_id', 10);
-            $table->string('competition_id', 10);
+            $table->unsignedBigInteger('user_id')->nullable();
+            $table->unsignedBigInteger('competition_id')->nullable();
 
             $table->integer('quota');
             $table->integer('filled_quota')->default(0);

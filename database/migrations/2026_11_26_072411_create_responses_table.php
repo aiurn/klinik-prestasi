@@ -12,14 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('responses', function (Blueprint $table) {
-            $table->id('response_id', 10)->primary();
+            $table->id('response_id');
 
-            $table->string('post_id', 10);
-            $table->string('role_requirement_id', 10)->unique();
-            $table->string('user_id', 10)->unique();
+            $table->unsignedBigInteger('post_id')->nullable();
+            $table->unsignedBigInteger('role_requirement_id')->nullable();
+            $table->unsignedBigInteger('user_id')->nullable();
 
             $table->date('response_date');
-            $table->enum('status', ['pending', 'accepted', 'rejected'])->default('pending');
+            $table->enum('status', ['Pending', 'Accepted', 'Rejected'])->default('Pending');
             $table->timestamps();
             $table->softDeletes();
 

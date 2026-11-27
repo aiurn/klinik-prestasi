@@ -12,12 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->id('user_id', 10)->primary();
+            $table->id('user_id');
             $table->string('code', 15)->unique();
 
-            $table->string('batch_id', 10)->nullable();
-            $table->string('faculty_id', 10)->nullable();
-            $table->string('major_id', 10)->nullable();
+            $table->unsignedBigInteger('batch_id')->nullable();
+            $table->unsignedBigInteger('faculty_id')->nullable();
+            $table->unsignedBigInteger('major_id')->nullable();
 
             $table->string('name', 150);
             $table->string('username', 50)->unique();
