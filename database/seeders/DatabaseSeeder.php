@@ -281,39 +281,23 @@ class DatabaseSeeder extends Seeder
 
         /*
             |--------------------------------------------------------------------------
-            | 9. TEAM MEMBERS
+            | 9. TEAMS
             |--------------------------------------------------------------------------
             */
 
-        DB::table('team_members')->insert([
-            [
-                'post_id' => $post1,
-                'required_role' => 'Data Analyst',
-                'required_skill' => 'Statistik dan Python',
-                'slot_status' => 'Filled',
-                'portfolio_requirement' => 'Wajib',
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
-                'post_id' => $post1,
-                'required_role' => 'Programmer',
-                'required_skill' => 'Python dan SQL',
-                'slot_status' => 'Open',
-                'portfolio_requirement' => 'Wajib',
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
-                'post_id' => $post2,
-                'required_role' => 'Business Analyst',
-                'required_skill' => 'Business Analysis',
-                'slot_status' => 'Open',
-                'portfolio_requirement' => null,
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-        ]);
+        $team1 = DB::table('teams')->insertGetId([
+            'competition_id' => $competition1,
+            'post_id' => $post1,
+            'created_at' => $now,
+            'updated_at' => $now,
+        ], 'team_id');
+
+        $team2 = DB::table('teams')->insertGetId([
+            'competition_id' => $competition2,
+            'post_id' => $post2,
+            'created_at' => $now,
+            'updated_at' => $now,
+        ], 'team_id');
 
 
         /*
@@ -355,23 +339,39 @@ class DatabaseSeeder extends Seeder
 
         /*
             |--------------------------------------------------------------------------
-            | 11. TEAMS
+            | 11. TEAM MEMBERS
             |--------------------------------------------------------------------------
             */
 
-        $team1 = DB::table('teams')->insertGetId([
-            'competition_id' => $competition1,
-            'post_id' => $post1,
-            'created_at' => $now,
-            'updated_at' => $now,
-        ], 'team_id');
-
-        $team2 = DB::table('teams')->insertGetId([
-            'competition_id' => $competition2,
-            'post_id' => $post2,
-            'created_at' => $now,
-            'updated_at' => $now,
-        ], 'team_id');
+        DB::table('team_members')->insert([
+            [
+                'user_id' => $user1,
+                'team_id' => $team1,
+                'team_role' => 'Data Analyst',
+                'status' => 'Active',
+                'joined_at' => $now,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
+                'user_id' => $user2,
+                'team_id' => $team1,
+                'team_role' => 'Programmer',
+                'status' => 'Active',
+                'joined_at' => $now,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
+                'user_id' => $user3,
+                'team_id' => $team2,
+                'team_role' => 'Business Analyst',
+                'status' => 'Active',
+                'joined_at' => $now,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+        ]);
 
 
         /*

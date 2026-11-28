@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
 use App\Models\Response;
+use App\Models\RoleRequirement;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
 class ResponseController extends Controller
@@ -12,7 +16,14 @@ class ResponseController extends Controller
      */
     public function index()
     {
-        //
+        $data['page_title'] = 'Response';
+        $data['responses'] = Response::with([
+            'post',
+            'roleRequirement',
+            'user'
+        ])->get();
+
+        return view('responses.index', $data);
     }
 
     /**
@@ -20,7 +31,7 @@ class ResponseController extends Controller
      */
     public function create()
     {
-        //
+        // emg dikosongin
     }
 
     /**
@@ -28,38 +39,92 @@ class ResponseController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // emg dikosongin
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Response $response)
+    public function show($id)
     {
-        //
+        $data['response'] = Response::with([
+            'post',
+            'roleRequirement',
+            'user'
+        ])->findOrFail($id);
+
+        $data['page_title'] = 'Show Response';
+
+        return view('responses.show', $data);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Response $response)
+    public function edit(string $id)
     {
-        //
+        $data['response'] = Response::findOrFail($id);
+        $data['posts'] = Post::all();
+        $data['role_requirements'] = RoleRequirement::all();
+        $data['users'] = User::all();
+        $data['page_title'] = 'Edit Response';
+
+        return view('responses.edit', $data);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Response $response)
+    public function update(Request $request, $id)
     {
-        //
+        $response = Response::findOrFail($id);
+
+        $request->validate([
+            'post_id' => 'required|exists:posts,post_id',
+            'role_requirement_id' => 'nullable|exists:role_requirements,role_requirement_id',
+            'user_id' => 'required|exists:users,user_id',
+            'response_date' => 'required|date',
+            'status' => 'required|in:Pending,Accepted,Rejected',
+        ]);
+
+        DB::beginTransaction();
+        try {
+            $response->post_id = $request->post_id;
+            $response->role_requirement_id = $request->role_requirement_id;
+            $response->user_id = $request->user_id;
+            $response->response_date = $request->response_date;
+            $response->status = $request->status;
+            $response->save();
+
+            DB::commit();
+
+            return redirect()->route('responses.show', $response->response_id)
+                ->with('success', 'Response edited successfully');
+        } catch (\Throwable $th) {
+            DB::rollBack();
+
+            return redirect()->back()->with('failed', $th->getMessage());
+        }
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Response $response)
+    public function destroy($id)
     {
-        //
+        DB::beginTransaction();
+
+        try {
+            $response = Response::find($id);
+            $response->delete();
+
+            DB::commit();
+
+            return response()->json(['success' => true]);
+        } catch (\Throwable $th) {
+            DB::rollBack();
+
+            return response()->json(['success' => false]);
+        }
     }
 }

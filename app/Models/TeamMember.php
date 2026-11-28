@@ -9,22 +9,34 @@ class TeamMember extends Model
 {
     use SoftDeletes;
 
-    protected $table = "team_members";
+    protected $table = 'team_members';
     protected $primaryKey = 'team_member_id';
 
     public $incrementing = true;
     protected $keyType = 'int';
 
     protected $fillable = [
-        'post_id',
-        'required_role',
-        'required_skill',
-        'slot_status',
-        'portfolio_requirement',
+        'user_id',
+        'team_id',
+        'team_role',
+        'status',
+        'joined_at',
     ];
 
-    public function post()
+    protected function casts(): array
     {
-        return $this->belongsTo(Post::class, 'post_id', 'post_id');
+        return [
+            'joined_at' => 'datetime',
+        ];
+    }
+
+    public function team()
+    {
+        return $this->belongsTo(Team::class, 'team_id', 'team_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id', 'user_id');
     }
 }

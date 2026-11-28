@@ -34,4 +34,8 @@ class Team extends Model
     {
         return $this->hasMany(MentoringRequest::class, 'team_id', 'team_id');
     }
+    public function teamMembers()
+    {
+        return $this->hasMany(TeamMember::class, 'team_id', 'team_id');
+    }
 }
