@@ -22,7 +22,6 @@ class Profile extends Model
         'faculty_id',
         'major_id',
         'code',
-        'name',
         'nim',
         'portfolio',
     ];
@@ -45,12 +44,12 @@ class Profile extends Model
     }
     public function posts()
     {
-        return $this->hasMany(Post::class, 'user_id', 'user_id');
+        return $this->hasMany(Post::class, 'profile_id', 'profile_id');
     }
 
     public function responses()
     {
-        return $this->hasMany(Response::class, 'user_id', 'user_id');
+        return $this->hasMany(Response::class, 'profile_id', 'profile_id');
     }
     public function teamMembers()
     {

@@ -16,7 +16,7 @@ class Post extends Model
     protected $keyType = 'int';
 
     protected $fillable = [
-        'user_id',
+        'profile_id',
         'competition_id',
         'quota',
         'filled_quota',
@@ -50,8 +50,8 @@ class Post extends Model
         return $this->hasMany(Team::class, 'post_id', 'post_id');
     }
 
-    public function teamMembers()
-    {
-        return $this->hasMany(TeamMember::class, 'post_id', 'post_id');
-    }
+    // public function teamMembers()
+    // {
+    //     return $this->hasMany(TeamMember::class, 'post_id', 'post_id');
+    // }
 }

@@ -16,7 +16,7 @@ class PostController extends Controller
     public function index()
     {
         $data['page_title'] = 'Post';
-        $data['posts'] = Post::with(['user', 'competition'])->get();
+        $data['posts'] = Post::with(['profile', 'competition'])->get();
 
         return view('posts.index', $data);
     }
@@ -42,7 +42,7 @@ class PostController extends Controller
      */
     public function show($id)
     {
-        $data['post'] = Post::with(['user', 'competition'])
+        $data['post'] = Post::with(['profile', 'competition'])
             ->findOrFail($id);
 
         $data['page_title'] = 'Show Post';

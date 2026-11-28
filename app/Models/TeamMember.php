@@ -16,7 +16,7 @@ class TeamMember extends Model
     protected $keyType = 'int';
 
     protected $fillable = [
-        'user_id',
+        'profile_id',
         'team_id',
         'team_role',
         'status',

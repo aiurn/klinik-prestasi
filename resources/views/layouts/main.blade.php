@@ -11,7 +11,7 @@
         <!-- /.navbar -->
 
         <!-- Main Sidebar Container -->
-        {{-- @include('layouts.sidebar') --}}
+        @include('layouts.sidebar')
 
         <!-- Content Wrapper. Contains page content -->
         {{-- @include('layouts.main') --}}
@@ -28,7 +28,7 @@
 
         <!-- /.content-wrapper -->
         <footer class="main-footer">
-            <strong>Copyright &copy; Nurul Auliya</strong>
+            <strong>Copyright &copy; FORCES IPB</strong>
         </footer>
 
         <!-- Control Sidebar -->

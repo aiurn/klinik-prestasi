@@ -18,7 +18,7 @@ class Response extends Model
     protected $fillable = [
         'post_id',
         'role_requirement_id',
-        'user_id',
+        'profile_id',
         'response_date',
         'status',
     ];
