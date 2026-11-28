@@ -59,45 +59,60 @@
                     </a>
                 </ul>
                 
-            </li>
-
-            <li class="item">
-                <a href="{{ route('mahasiswa.applications.index') }}"
-                class="nav_link {{ request()->routeIs('mahasiswa.applications.*') ? 'active' : '' }}">
-
-                    <span class="navlink_icon">
-                        <i class="bx bx-history"></i>
-                    </span>
-
-                    <span class="navlink">Riwayat Pengajuan</span>
-                </a>
+                <ul class="menu_items submenu">
+                    <a href="{{ route('mahasiswa.applications.index') }}"
+                    class="nav_link sublink {{ request()->routeIs('mahasiswa.applications.*') ? 'active' : '' }}">
+                        <span>Riwayat Pengajuan</span>
+                    </a>
+                </ul>
             </li>
 
             {{-- TIM --}}
             <li class="item">
-                <div class="nav_link submenu_item">
+                <a href="{{ route('mahasiswa.teams.index') }}"
+                class="nav_link {{ request()->routeIs('mahasiswa.teams.*') ? 'active' : '' }}">
+
                     <span class="navlink_icon">
                         <i class="bx bx-group"></i>
                     </span>
 
-                    <span class="navlink">Tim</span>
+                    <span class="navlink">Tim Saya</span>
+                </a>
+            </li>
+
+            @php
+                $mentoringAktif = request()->routeIs('mahasiswa.mentoring.*');
+            @endphp
+
+            <li class="item">
+                <div class="nav_link submenu_item">
+                    <span class="navlink_icon">
+                        <i class="bx bxs-graduation"></i>
+                    </span>
+
+                    <span class="navlink">Mentoring</span>
 
                     <i class="bx bx-chevron-right arrow-left"></i>
                 </div>
 
                 <ul class="menu_items submenu">
-                    <a href="#" class="nav_link sublink">
-                        Cari Teman Tim
+                    <a href="{{ route('mahasiswa.mentoring.index') }}"
+                    class="nav_link sublink {{ $mentoringAktif ? 'active' : '' }}">
+                        <span>Permintaan Mentoring</span>
                     </a>
 
                     <a href="#" class="nav_link sublink">
-                        Tim Saya
+                        <span>Sesi Mentoring</span>
+                    </a>
+
+                    <a href="#" class="nav_link sublink">
+                        <span>Evaluasi dan Review</span>
                     </a>
                 </ul>
             </li>
 
             {{-- AKTIVITAS --}}
-            <li class="item">
+            {{-- <li class="item">
                 <div class="nav_link submenu_item">
                     <span class="navlink_icon">
                         <i class="bx bx-file"></i>
@@ -117,7 +132,7 @@
                         Mentoring
                     </a>
                 </ul>
-            </li>
+            </li> --}}
 
         </ul>
 

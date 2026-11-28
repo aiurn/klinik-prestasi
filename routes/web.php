@@ -15,6 +15,8 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\Mahasiswa\CompetitionPostController;
 use App\Http\Controllers\Mahasiswa\ApplicationHistoryController;
+use App\Http\Controllers\Mahasiswa\TeamMahasiswaController;
+use App\Http\Controllers\Mahasiswa\MentoringRequestMahasiswaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Mahasiswa\DashboardController;
 
@@ -80,5 +82,14 @@ Route::middleware('auth')->group(function () {
 
             Route::get('/applications', [ApplicationHistoryController::class, 'index'])
                 ->name('applications.index');
+
+            Route::get('/teams', [TeamMahasiswaController::class, 'index'])
+                ->name('teams.index');
+
+            Route::get('/mentoring', [MentoringRequestMahasiswaController::class, 'index'])
+                ->name('mentoring.index');
+
+            Route::post('/mentoring', [MentoringRequestMahasiswaController::class, 'store'])
+                ->name('mentoring.store');
         });
 });
