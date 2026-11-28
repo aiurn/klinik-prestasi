@@ -1,4 +1,3 @@
-```blade
 @extends('layouts.main')
 
 @push('styles')
@@ -20,11 +19,12 @@
                         <div class="card">
                             <div class="card-header border-transparent bg-info">
                                 <h3 class="card-title fw-bold">
-                                    Student Information
+                                    User Information
                                 </h3>
 
                                 <div class="card-tools">
-                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                    <button type="button" class="btn btn-tool"
+                                        data-card-widget="collapse">
                                         <i class="fas fa-minus"></i>
                                     </button>
                                 </div>
@@ -34,15 +34,7 @@
                                 <div class="text-sm mb-3"
                                     data-bs-toggle="tooltip"
                                     data-bs-placement="left"
-                                    title="Student Code">
-                                    <i class="fa-solid fa-hashtag me-2"></i>
-                                    {{ $user->code }}
-                                </div>
-
-                                <div class="text-sm mb-3"
-                                    data-bs-toggle="tooltip"
-                                    data-bs-placement="left"
-                                    title="Student Name">
+                                    title="Name">
                                     <i class="fa-solid fa-user me-2"></i>
                                     {{ $user->name }}
                                 </div>
@@ -66,47 +58,9 @@
                                 <div class="text-sm mb-3"
                                     data-bs-toggle="tooltip"
                                     data-bs-placement="left"
-                                    title="NIM">
-                                    <i class="fa-solid fa-id-card me-2"></i>
-                                    {{ $user->nim }}
-                                </div>
-
-                                <div class="text-sm mb-3"
-                                    data-bs-toggle="tooltip"
-                                    data-bs-placement="left"
-                                    title="Batch">
-                                    <i class="fa-solid fa-calendar-days me-2"></i>
-                                    {{ $user->batch->year ?? '-' }}
-                                </div>
-
-                                <div class="text-sm mb-3"
-                                    data-bs-toggle="tooltip"
-                                    data-bs-placement="left"
-                                    title="Faculty">
-                                    <i class="fa-solid fa-building-columns me-2"></i>
-                                    {{ $user->faculty->name ?? '-' }}
-                                </div>
-
-                                <div class="text-sm mb-3"
-                                    data-bs-toggle="tooltip"
-                                    data-bs-placement="left"
-                                    title="Major">
-                                    <i class="fa-solid fa-graduation-cap me-2"></i>
-                                    {{ $user->major->name ?? '-' }}
-                                </div>
-
-                                <div class="text-sm mb-3"
-                                    data-bs-toggle="tooltip"
-                                    data-bs-placement="left"
-                                    title="Portfolio">
-                                    <i class="fa-solid fa-link me-2"></i>
-                                    @if ($user->portfolio)
-                                        <a href="{{ $user->portfolio }}" target="_blank">
-                                            {{ $user->portfolio }}
-                                        </a>
-                                    @else
-                                        -
-                                    @endif
+                                    title="Role">
+                                    <i class="fa-solid fa-user-tag me-2"></i>
+                                    {{ ucfirst($user->role) }}
                                 </div>
                             </div>
                         </div>
@@ -115,7 +69,8 @@
             </div>
 
             <div class="card-footer">
-                <a href="{{ route('users.index') }}" class="btn btn-sm btn-secondary me-2">
+                <a href="{{ route('users.index') }}"
+                    class="btn btn-sm btn-secondary me-2">
                     <i class="fa fa-arrow-left me-2"></i> Back
                 </a>
 

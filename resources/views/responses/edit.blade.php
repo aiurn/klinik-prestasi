@@ -23,20 +23,20 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-3">
-                                <label for="user_id" class="form-label">
+                                <label for="profile_id" class="form-label">
                                     Student <span class="text-danger">*</span>
                                 </label>
-                                <select name="user_id" id="user_id"
-                                    class="form-select @error('user_id') is-invalid @enderror">
+                                <select name="profile_id" id="profile_id"
+                                    class="form-select @error('profile_id') is-invalid @enderror">
                                     <option value="" selected>Select Student</option>
-                                    @foreach ($users as $user)
-                                        <option value="{{ $user->user_id }}"
-                                            {{ $user->user_id == old('user_id', $response->user_id) ? 'selected' : '' }}>
-                                            {{ $user->name }} ({{ $user->nim }})
+                                    @foreach ($profiles as $profile)
+                                        <option value="{{ $profile->profile_id }}"
+                                            {{ $profile->profile_id == old('profile_id', $response->profile_id) ? 'selected' : '' }}>
+                                            {{ $profile->user->name }} ({{ $profile->nim }})
                                         </option>
                                     @endforeach
                                 </select>
-                                @error('user_id')
+                                @error('profile_id')
                                     <span class="text-danger">{{ $message }}</span>
                                 @enderror
                             </div>

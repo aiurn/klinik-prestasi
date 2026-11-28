@@ -16,7 +16,7 @@ return new class extends Migration
 
             $table->unsignedBigInteger('post_id')->nullable();
             $table->unsignedBigInteger('role_requirement_id')->nullable();
-            $table->unsignedBigInteger('user_id')->nullable();
+            $table->unsignedBigInteger('profile_id')->nullable();
 
             $table->date('response_date');
             $table->enum('status', ['Pending', 'Accepted', 'Rejected'])->default('Pending');
@@ -25,7 +25,7 @@ return new class extends Migration
 
             $table->foreign('post_id')->references('post_id')->on('posts');
             $table->foreign('role_requirement_id')->references('role_requirement_id')->on('role_requirements');
-            $table->foreign('user_id')->references('user_id')->on('users');
+            $table->foreign('profile_id')->references('profile_id')->on('profiles');
         });
     }
 

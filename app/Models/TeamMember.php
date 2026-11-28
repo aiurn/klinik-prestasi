@@ -35,8 +35,8 @@ class TeamMember extends Model
         return $this->belongsTo(Team::class, 'team_id', 'team_id');
     }
 
-    public function user()
+    public function profile()
     {
-        return $this->belongsTo(User::class, 'user_id', 'user_id');
+        return $this->belongsTo(Profile::class, 'profile_id', 'profile_id');
     }
 }

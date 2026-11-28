@@ -17,8 +17,8 @@ class UserController extends Controller
      */
     public function index()
     {
-        $data['page_title'] = 'User';
-        $data['users'] = User::with(['batch', 'faculty', 'major'])->get();
+        $data['page_title'] = 'Users';
+        $data['users'] = User::with('profile')->get();
 
         return view('users.index', $data);
     }
@@ -29,9 +29,6 @@ class UserController extends Controller
     public function create()
     {
         $data['page_title'] = 'Create User';
-        $data['batches'] = Batch::all();
-        $data['faculties'] = Faculty::all();
-        // $data['majors'] = Major::all();
 
         return view('users.create', $data);
     }
@@ -42,46 +39,26 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'batch_id' => 'required|exists:batches,batch_id',
-            'faculty_id' => 'required|exists:faculties,faculty_id',
-            'major_id' => 'required|exists:majors,major_id',
-
             'name' => 'required|string|max:150',
             'username' => 'required|string|max:50|unique:users,username',
             'email' => 'required|string|email|max:254|unique:users,email',
-            'nim' => 'required|string|max:20|unique:users,nim',
             'password' => 'required|string|min:8|max:255|confirmed',
-            'portfolio' => 'nullable|string',
+            'role' => 'required|in:admin,mahasiswa',
         ]);
-
-        DB::beginTransaction();
 
         try {
             $user = new User();
-
-            // Generate Student Code berdasarkan Batch
-            $user->code = $this->generateStudentCode($request->batch_id);
-
-            $user->batch_id = $request->batch_id;
-            $user->faculty_id = $request->faculty_id;
-            $user->major_id = $request->major_id;
             $user->name = $request->name;
             $user->username = $request->username;
             $user->email = $request->email;
-            $user->nim = $request->nim;
             $user->password = $request->password;
-            $user->portfolio = $request->portfolio;
-
+            $user->role = $request->role;
             $user->save();
-
-            DB::commit();
 
             return redirect()
                 ->route('users.show', $user->user_id)
                 ->with('success', 'User successfully added.');
-        } catch (\Exception $e) {
-            DB::rollBack();
-
+        } catch (\Throwable $e) {
             report($e);
 
             return back()->withInput()
@@ -94,9 +71,7 @@ class UserController extends Controller
      */
     public function show(string $id)
     {
-        $data['user'] = User::with(['batch', 'faculty', 'major'])
-            ->findOrFail($id);
-
+        $data['user'] = User::with('profile')->findOrFail($id);
         $data['page_title'] = $data['user']->name;
 
         return view('users.show', $data);
@@ -109,9 +84,6 @@ class UserController extends Controller
     {
         $data['page_title'] = 'Edit User';
         $data['user'] = User::findOrFail($id);
-        $data['batches'] = Batch::all();
-        $data['faculties'] = Faculty::all();
-        $data['majors'] = Major::all();
 
         return view('users.edit', $data);
     }
@@ -124,47 +96,44 @@ class UserController extends Controller
         $user = User::findOrFail($id);
 
         $request->validate([
-            'code' => "required|string|max:15|unique:users,code,$user->user_id,user_id",
-            'batch_id' => 'required|exists:batches,batch_id',
-            'faculty_id' => 'required|exists:faculties,faculty_id',
-            'major_id' => 'required|exists:majors,major_id',
             'name' => 'required|string|max:150',
-            'username' => "required|string|max:50|unique:users,username,$user->user_id,user_id",
-            'email' => "required|string|email|max:254|unique:users,email,$user->user_id,user_id",
-            'nim' => "required|string|max:20|unique:users,nim,$user->user_id,user_id",
+            'username' => [
+                'required',
+                'string',
+                'max:50',
+                Rule::unique('users', 'username')->ignore($user->user_id, 'user_id'),
+            ],
+            'email' => [
+                'required',
+                'string',
+                'email',
+                'max:254',
+                Rule::unique('users', 'email')->ignore($user->user_id, 'user_id'),
+            ],
             'password' => 'nullable|string|min:8|max:255|confirmed',
-            'portfolio' => 'nullable|string',
+            'role' => 'required|in:admin,mahasiswa',
         ]);
 
-        DB::beginTransaction();
-
         try {
-            $user->code = $request->code;
-            $user->batch_id = $request->batch_id;
-            $user->faculty_id = $request->faculty_id;
-            $user->major_id = $request->major_id;
             $user->name = $request->name;
             $user->username = $request->username;
             $user->email = $request->email;
-            $user->nim = $request->nim;
-            $user->portfolio = $request->portfolio;
+            $user->role = $request->role;
 
-            // password hanya diubah jika admin mengisi password baru
             if ($request->filled('password')) {
                 $user->password = $request->password;
             }
 
             $user->save();
 
-            DB::commit();
-
             return redirect()
                 ->route('users.show', $user->user_id)
-                ->with('success', 'Student successfully updated.');
-        } catch (\Exception $e) {
-            DB::rollBack();
+                ->with('success', 'User successfully updated.');
+        } catch (\Throwable $e) {
+            report($e);
 
-            return back()->with('error', 'Failed to update student.');
+            return back()->withInput()
+                ->with('error', 'Failed to update user.');
         }
     }
 
@@ -178,58 +147,33 @@ class UserController extends Controller
         if (!$user) {
             return response()->json([
                 'success' => false,
-                'message' => 'Student not found.',
+                'message' => 'User not found.',
             ]);
         }
 
         DB::beginTransaction();
 
         try {
+            // Hapus profile jika user memilikinya
+            $user->profile()?->delete();
+
+            // Hapus akun user
             $user->delete();
 
             DB::commit();
 
             return response()->json([
                 'success' => true,
-                'message' => 'Student successfully deleted.',
+                'message' => 'User successfully deleted.',
             ]);
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             DB::rollBack();
+            report($e);
 
             return response()->json([
                 'success' => false,
-                'message' => 'Failed to delete student.',
+                'message' => 'Failed to delete user.',
             ]);
         }
-    }
-
-    public function getMajors($faculty_id)
-    {
-        $majors = Major::where('faculty_id', $faculty_id)
-            ->select('major_id', 'name')
-            ->get();
-
-        return response()->json($majors);
-    }
-
-    private function generateStudentCode($batch_id)
-    {
-        $batch = Batch::findOrFail($batch_id);
-
-        $totalUsers = User::withTrashed()
-            ->where('batch_id', $batch_id)
-            ->count();
-
-        $yearCode = $batch->year - 2002;
-        $sequence = $totalUsers + 1;
-
-        return 'F' . sprintf('%02d', $yearCode) . sprintf('%05d', $sequence);
-    }
-
-    public function getNextCode($batch_id)
-    {
-        return response()->json([
-            'code' => $this->generateStudentCode($batch_id),
-        ]);
     }
 }

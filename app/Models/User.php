@@ -12,16 +12,12 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 #[Fillable([
-    'code',
-    'batch_id',
-    'faculty_id',
-    'major_id',
-    'name',
     'username',
+    'name',
     'email',
-    'nim',
     'password',
-    'portfolio',
+    'role',
+    'email_verified_at',
 ])]
 
 #[Hidden(['password', 'remember_token'])]
@@ -50,28 +46,8 @@ class User extends Authenticatable
         ];
     }
 
-    public function batch()
+    public function profile()
     {
-        return $this->belongsTo(Batch::class, 'batch_id', 'batch_id');
-    }
-
-    public function faculty()
-    {
-        return $this->belongsTo(Faculty::class, 'faculty_id', 'faculty_id');
-    }
-
-    public function major()
-    {
-        return $this->belongsTo(Major::class, 'major_id', 'major_id');
-    }
-
-    public function posts()
-    {
-        return $this->hasMany(Post::class, 'user_id', 'user_id');
-    }
-
-    public function responses()
-    {
-        return $this->hasMany(Response::class, 'user_id', 'user_id');
+        return $this->hasOne(Profile::class, 'user_id', 'user_id');
     }
 }

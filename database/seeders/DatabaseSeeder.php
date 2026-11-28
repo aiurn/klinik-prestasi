@@ -163,53 +163,89 @@ class DatabaseSeeder extends Seeder
         $password = Hash::make('password123');
 
         $user1 = DB::table('users')->insertGetId([
-            'code' => 'USR001',
-            'batch_id' => $batch1,
-            'faculty_id' => $faculty1,
-            'major_id' => $major1,
             'name' => 'Nurul Auliya',
             'username' => 'nurul',
             'email' => 'nurul@example.com',
             'email_verified_at' => $now,
-            'nim' => 'G150125001',
             'password' => $password,
-            'portfolio' => 'https://example.com/nurul',
+            'role' => 'mahasiswa',
             'created_at' => $now,
             'updated_at' => $now,
         ], 'user_id');
 
         $user2 = DB::table('users')->insertGetId([
-            'code' => 'USR002',
-            'batch_id' => $batch1,
-            'faculty_id' => $faculty2,
-            'major_id' => $major2,
             'name' => 'Budi Santoso',
             'username' => 'budi',
             'email' => 'budi@example.com',
             'email_verified_at' => $now,
-            'nim' => 'G150125002',
             'password' => $password,
-            'portfolio' => 'https://example.com/budi',
+            'role' => 'mahasiswa',
             'created_at' => $now,
             'updated_at' => $now,
         ], 'user_id');
 
         $user3 = DB::table('users')->insertGetId([
-            'code' => 'USR003',
-            'batch_id' => $batch2,
-            'faculty_id' => $faculty2,
-            'major_id' => $major3,
             'name' => 'Citra Amelia',
             'username' => 'citra',
             'email' => 'citra@example.com',
             'email_verified_at' => $now,
-            'nim' => 'G150126003',
             'password' => $password,
-            'portfolio' => null,
+            'role' => 'mahasiswa',
             'created_at' => $now,
             'updated_at' => $now,
         ], 'user_id');
 
+        $user4 = DB::table('users')->insert([
+            'name' => 'Administrator',
+            'username' => 'admin',
+            'email' => 'admin@example.com',
+            'email_verified_at' => $now,
+            'password' => Hash::make('admin123'),
+            'role' => 'admin',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+
+        // =========================
+        // INSERT DATA PROFILES
+        // =========================
+
+        DB::table('profiles')->insert([
+            [
+                'user_id' => $user1,
+                'code' => 'USR001',
+                'batch_id' => $batch1,
+                'faculty_id' => $faculty1,
+                'major_id' => $major1,
+                'nim' => 'G150125001',
+                'portfolio' => 'https://example.com/nurul',
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
+                'user_id' => $user2,
+                'code' => 'USR002',
+                'batch_id' => $batch1,
+                'faculty_id' => $faculty2,
+                'major_id' => $major2,
+                'nim' => 'G150125002',
+                'portfolio' => 'https://example.com/budi',
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
+                'user_id' => $user3,
+                'code' => 'USR003',
+                'batch_id' => $batch2,
+                'faculty_id' => $faculty2,
+                'major_id' => $major3,
+                'nim' => 'G150126003',
+                'portfolio' => null,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+        ]);
 
         /*
             |--------------------------------------------------------------------------
@@ -218,7 +254,7 @@ class DatabaseSeeder extends Seeder
             */
 
         $post1 = DB::table('posts')->insertGetId([
-            'user_id' => $user1,
+            'profile_id' => $user1,
             'competition_id' => $competition1,
             'quota' => 3,
             'filled_quota' => 1,
@@ -230,7 +266,7 @@ class DatabaseSeeder extends Seeder
         ], 'post_id');
 
         $post2 = DB::table('posts')->insertGetId([
-            'user_id' => $user2,
+            'profile_id' => $user2,
             'competition_id' => $competition2,
             'quota' => 2,
             'filled_quota' => 0,
@@ -310,7 +346,7 @@ class DatabaseSeeder extends Seeder
             [
                 'post_id' => $post1,
                 'role_requirement_id' => $role1,
-                'user_id' => $user2,
+                'profile_id' => $user2,
                 'response_date' => '2026-11-22',
                 'status' => 'Accepted',
                 'created_at' => $now,
@@ -319,7 +355,7 @@ class DatabaseSeeder extends Seeder
             [
                 'post_id' => $post1,
                 'role_requirement_id' => $role2,
-                'user_id' => $user3,
+                'profile_id' => $user3,
                 'response_date' => '2026-11-23',
                 'status' => 'Pending',
                 'created_at' => $now,
@@ -328,7 +364,7 @@ class DatabaseSeeder extends Seeder
             [
                 'post_id' => $post2,
                 'role_requirement_id' => $role3,
-                'user_id' => $user1,
+                'profile_id' => $user1,
                 'response_date' => '2026-11-24',
                 'status' => 'Rejected',
                 'created_at' => $now,
@@ -345,7 +381,7 @@ class DatabaseSeeder extends Seeder
 
         DB::table('team_members')->insert([
             [
-                'user_id' => $user1,
+                'profile_id' => $user1,
                 'team_id' => $team1,
                 'team_role' => 'Data Analyst',
                 'status' => 'Active',
@@ -354,7 +390,7 @@ class DatabaseSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'user_id' => $user2,
+                'profile_id' => $user2,
                 'team_id' => $team1,
                 'team_role' => 'Programmer',
                 'status' => 'Active',
@@ -363,7 +399,7 @@ class DatabaseSeeder extends Seeder
                 'updated_at' => $now,
             ],
             [
-                'user_id' => $user3,
+                'profile_id' => $user3,
                 'team_id' => $team2,
                 'team_role' => 'Business Analyst',
                 'status' => 'Active',

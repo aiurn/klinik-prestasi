@@ -39,7 +39,7 @@
                                 @foreach ($responses as $response)
                                     <tr class="text-center">
                                         <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $response->user->name ?? '-' }}</td>
+                                        <td>{{ $response->profile->user->name ?? '-' }}</td>
                                         <td>{{ $response->post->post_id ?? '-' }}</td>
                                         <td>{{ $response->roleRequirement->required_role ?? '-' }}</td>
                                         <td>{{ $response->response_date }}</td>

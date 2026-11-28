@@ -7,6 +7,7 @@ use App\Http\Controllers\MajorController;
 use App\Http\Controllers\MentorController;
 use App\Http\Controllers\MentoringRequestController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ResponseController;
 use App\Http\Controllers\RoleRequirementController;
 use App\Http\Controllers\TeamController;
@@ -34,6 +35,8 @@ Route::get('mentoring_requests/{id}/assign-mentor',[MentoringRequestController::
 Route::post('mentoring_requests/{id}/assign-mentor',[MentoringRequestController::class, 'storeMentor'])->name('mentoring_requests.store_mentor');
 Route::post('mentoring_requests/{id}/send-email',[MentoringRequestController::class, 'sendEmail'])->name('mentoring_requests.send_email');
 
-Route::get('/users/majors/{faculty_id}', [UserController::class, 'getMajors'])->name('users.majors');
-Route::get('/users/next-code/{batch_id}', [UserController::class, 'getNextCode'])->name('users.next-code');
 Route::resource('users', UserController::class);
+
+Route::resource('profiles', ProfileController::class);
+Route::get('/profiles/get-majors/{faculty_id}', [ProfileController::class,'getMajors'])->name('profiles.getMajors');
+Route::get('/profiles/get-next-code/{batch_id}', [ProfileController::class,'getNextCode'])->name('profiles.getNextCode');

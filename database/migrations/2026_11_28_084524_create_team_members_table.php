@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id('team_member_id');
 
             $table->unsignedBigInteger('team_id')->nullable();
-            $table->unsignedBigInteger('user_id')->nullable();
+            $table->unsignedBigInteger('profile_id')->nullable();
             
             $table->string('team_role')->nullable();
             $table->enum('status', ['Active', 'Exited'])->default('Active');
@@ -24,7 +24,7 @@ return new class extends Migration
             $table->softDeletes();
 
             $table->foreign('team_id')->references('team_id')->on('teams');
-            $table->foreign('user_id')->references('user_id')->on('users');
+            $table->foreign('profile_id')->references('profile_id')->on('profiles');
         });
     }
 

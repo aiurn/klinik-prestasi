@@ -40,7 +40,7 @@
                                 @foreach ($posts as $post)
                                     <tr class="text-center">
                                         <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $post->user->name ?? '-' }}</td>
+                                        <td>{{ $post->profile->user->name ?? '-' }}</td>
                                         <td>{{ $post->competition->competition_name ?? '-' }}</td>
                                         <td>{{ $post->quota }}</td>
                                         <td>{{ $post->filled_quota }}</td>

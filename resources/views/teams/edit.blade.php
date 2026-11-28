@@ -80,7 +80,7 @@
                                 $oldMembers = old('members', $team->teamMembers->map(function ($member) {
                                     return [
                                         'team_member_id' => $member->team_member_id,
-                                        'user_id' => $member->user_id,
+                                        'profile_id' => $member->profile_id,
                                         'team_role' => $member->team_role,
                                         'status' => $member->status,
                                         'joined_at' => $member->joined_at
@@ -93,7 +93,7 @@
                                     $oldMembers = [
                                         [
                                             'team_member_id' => '',
-                                            'user_id' => '',
+                                            'profile_id' => '',
                                             'team_role' => '',
                                             'status' => 'Active',
                                             'joined_at' => '',
@@ -125,19 +125,19 @@
                                                         User <span class="text-danger">*</span>
                                                     </label>
 
-                                                    <select name="members[{{ $index }}][user_id]"
-                                                        class="form-select @error('members.' . $index . '.user_id') is-invalid @enderror">
+                                                    <select name="members[{{ $index }}][profile_id]"
+                                                        class="form-select @error('members.' . $index . '.profile_id') is-invalid @enderror">
                                                         <option value="" disabled>-- Select Student --</option>
 
-                                                        @foreach ($users as $user)
-                                                            <option value="{{ $user->user_id }}"
-                                                                {{ ($member['user_id'] ?? '') == $user->user_id ? 'selected' : '' }}>
-                                                                {{ $user->name }} - {{ $user->nim }}
+                                                        @foreach ($profiles as $profile)
+                                                            <option value="{{ $profile->profile_id }}"
+                                                                {{ ($member['profile_id'] ?? '') == $profile->profile_id ? 'selected' : '' }}>
+                                                                {{ $profile->user->name }} - {{ $profile->nim }}
                                                             </option>
                                                         @endforeach
                                                     </select>
 
-                                                    @error('members.' . $index . '.user_id')
+                                                    @error('members.' . $index . '.profile_id')
                                                         <span class="text-danger">{{ $message }}</span>
                                                     @enderror
                                                 </div>
@@ -213,13 +213,13 @@
                                                     User <span class="text-danger">*</span>
                                                 </label>
 
-                                                <select name="members[__INDEX__][user_id]"
+                                                <select name="members[__INDEX__][profile_id]"
                                                     class="form-select">
                                                     <option value="" selected disabled>-- Select Student --</option>
 
-                                                    @foreach ($users as $user)
-                                                        <option value="{{ $user->user_id }}">
-                                                            {{ $user->name }} - {{ $user->nim }}
+                                                    @foreach ($profiles as $profile)
+                                                        <option value="{{ $profile->profile_id }}">
+                                                            {{ $profile->user->name }} - {{ $profile->nim }}
                                                         </option>
                                                     @endforeach
                                                 </select>

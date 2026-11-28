@@ -61,7 +61,7 @@ class MentoringRequestController extends Controller
         $data['teams'] = Team::with([
             'competition',
             'post',
-            'teamMembers.user'
+            'teamMembers.profile'
         ])->get();
 
         $data['mentors'] = Mentor::all();
@@ -165,7 +165,7 @@ class MentoringRequestController extends Controller
     {
         $data['mentoringRequest'] = MentoringRequest::with([
             'team.competition',
-            'team.teamMembers.user',
+            'team.teamMembers.profile',
             'mentor',
             'batch',
             'brainstorming',
@@ -174,7 +174,7 @@ class MentoringRequestController extends Controller
 
         $data['teams'] = Team::with([
             'competition',
-            'teamMembers.user'
+            'teamMembers.profile'
         ])->get();
 
         $data['mentors'] = Mentor::all();
@@ -332,7 +332,7 @@ class MentoringRequestController extends Controller
     {
         $mentoringRequest = MentoringRequest::with([
             'team.competition',
-            'team.teamMembers.user',
+            'team.teamMembers.profile',
             'mentor',
             'batch',
             'brainstorming',
@@ -356,14 +356,14 @@ class MentoringRequestController extends Controller
         // Ambil data mentor terbaru
         $mentoringRequest->load('mentor');
 
-        // Ambil email seluruh anggota tim
+        // Ambil email seluruh anggota tim yang masih aktif
         $teamEmails = $mentoringRequest->team?->teamMembers
             ->filter(
                 fn($member) =>
                 $member->status === 'Active' &&
-                    $member->user?->email
+                    $member->profile?->user?->email
             )
-            ->pluck('user.email')
+            ->pluck('profile.user.email')
             ->unique()
             ->values()
             ->all() ?? [];
@@ -385,8 +385,8 @@ class MentoringRequestController extends Controller
             ->values()
             ->map(function ($member) {
                 return [
-                    'name' => $member->user?->name ?? '-',
-                    'nim' => $member->user?->nim ?? '-',
+                    'name' => $member->profile?->user?->name ?? '-',
+                    'nim' => $member->profile?->nim ?? '-',
                     'role' => $member->team_role ?? '-',
                 ];
             })
@@ -449,7 +449,7 @@ class MentoringRequestController extends Controller
     {
         $mentoringRequest = MentoringRequest::with([
             'team.competition',
-            'team.teamMembers.user',
+            'team.teamMembers.profile',
             'mentor',
             'batch',
             'brainstorming',
@@ -462,14 +462,14 @@ class MentoringRequestController extends Controller
                 ->with('error', 'Please assign a mentor first.');
         }
 
-        // Ambil email seluruh anggota tim
+        // Ambil email seluruh anggota tim yang masih aktif
         $teamEmails = $mentoringRequest->team?->teamMembers
             ->filter(
                 fn($member) =>
                 $member->status === 'Active' &&
-                    $member->user?->email
+                    $member->profile?->user?->email
             )
-            ->pluck('user.email')
+            ->pluck('profile.user.email')
             ->unique()
             ->values()
             ->all() ?? [];
@@ -491,8 +491,8 @@ class MentoringRequestController extends Controller
             ->values()
             ->map(function ($member) {
                 return [
-                    'name' => $member->user?->name ?? '-',
-                    'nim' => $member->user?->nim ?? '-',
+                    'name' => $member->profile?->user?->name ?? '-',
+                    'nim' => $member->profile?->nim ?? '-',
                     'role' => $member->team_role ?? '-',
                 ];
             })

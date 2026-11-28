@@ -13,26 +13,16 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id('user_id');
-            $table->string('code', 15)->unique();
-
-            $table->unsignedBigInteger('batch_id')->nullable();
-            $table->unsignedBigInteger('faculty_id')->nullable();
-            $table->unsignedBigInteger('major_id')->nullable();
 
             $table->string('name', 150);
             $table->string('username', 50)->unique();
             $table->string('email', 254)->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('nim', 20)->unique();
             $table->string('password', 255);
-            $table->text('portfolio')->nullable();
+            $table->enum('role', ['admin', 'mahasiswa'])->default('mahasiswa');
             $table->rememberToken();
             $table->timestamps();
             $table->softDeletes();
-
-            $table->foreign('batch_id')->references('batch_id')->on('batches');
-            $table->foreign('faculty_id')->references('faculty_id')->on('faculties');
-            $table->foreign('major_id')->references('major_id')->on('majors');
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

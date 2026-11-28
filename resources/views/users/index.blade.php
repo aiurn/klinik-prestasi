@@ -19,7 +19,7 @@
 
                     <div class="bd-highlight">
                         <a href="{{ route('users.create') }}" class="btn btn-warning">
-                            <i class="fa fa-plus me-2"></i> Add Student
+                            <i class="fa fa-plus me-2"></i> Add User
                         </a>
                     </div>
                 </div>
@@ -32,14 +32,11 @@
                             <thead class="table-primary">
                                 <tr class="text-center">
                                     <th>#</th>
-                                    <th>Code</th>
                                     <th>Name</th>
                                     <th>Username</th>
                                     <th>Email</th>
+                                    <th>Role</th>
                                     <th>NIM</th>
-                                    <th>Faculty</th>
-                                    <th>Major</th>
-                                    <th>Batch</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
@@ -49,41 +46,39 @@
                                     <tr class="text-center">
                                         <td>{{ $loop->iteration }}</td>
 
-                                        <td>{{ $user->code }}</td>
-
                                         <td>{{ $user->name }}</td>
 
                                         <td>{{ $user->username }}</td>
 
                                         <td>{{ $user->email }}</td>
 
-                                        <td>{{ $user->nim }}</td>
+                                        <td>
+                                            <span class="badge {{ $user->role == 'admin' ? 'bg-primary' : 'bg-success' }}">
+                                                {{ ucfirst($user->role) }}
+                                            </span>
+                                        </td>
 
-                                        <td>{{ $user->faculty->name ?? '-' }}</td>
-
-                                        <td>{{ $user->major->name ?? '-' }}</td>
-
-                                        <td>{{ $user->batch->year ?? '-' }}</td>
+                                        <td>{{ $user->profile?->nim ?? '-' }}</td>
 
                                         <td>
                                             <a href="{{ route('users.show', $user->user_id) }}"
                                                 class="btn btn-sm btn-success"
                                                 data-bs-toggle="tooltip"
-                                                title="Show Student">
+                                                title="Show User">
                                                 <i class="fas fa-eye"></i>
                                             </a>
 
                                             <a href="{{ route('users.edit', $user->user_id) }}"
                                                 class="btn btn-sm btn-warning"
                                                 data-bs-toggle="tooltip"
-                                                title="Edit Student">
+                                                title="Edit User">
                                                 <i class="fas fa-edit"></i>
                                             </a>
 
                                             <button class="btn btn-sm btn-danger"
                                                 data-bs-toggle="tooltip"
-                                                title="Delete Student"
-                                                onclick="hapus('{{ route('users.destroy', $user->user_id) }}', 'Student')">
+                                                title="Delete User"
+                                                onclick="hapus('{{ route('users.destroy', $user->user_id) }}', 'User')">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </td>
@@ -151,7 +146,6 @@
             });
         }
 
-        // SWAL WITH TIMER SUCCESS
         function swalTimerSuccess(title, text) {
             Swal.fire({
                 title: title,
@@ -165,7 +159,6 @@
             });
         }
 
-        // SWAL WITH TIMER ERROR
         function swalTimerError(title, text) {
             Swal.fire({
                 title: title,

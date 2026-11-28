@@ -35,7 +35,7 @@
                                     data-bs-placement="left"
                                     title="Student">
                                     <i class="fa-solid fa-user me-2"></i>
-                                    {{ $response->user->name ?? '-' }}
+                                    {{ $response->profile->user->name ?? '-' }}
                                 </div>
 
                                 <div class="text-sm mb-3"

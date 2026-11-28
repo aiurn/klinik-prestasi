@@ -14,18 +14,18 @@ return new class extends Migration
         Schema::create('posts', function (Blueprint $table) {
             $table->id('post_id');
 
-            $table->unsignedBigInteger('user_id')->nullable();
+            $table->unsignedBigInteger('profile_id')->nullable();
             $table->unsignedBigInteger('competition_id')->nullable();
 
             $table->integer('quota');
             $table->integer('filled_quota')->default(0);
             $table->date('deadline');
             $table->date('post_date');
-            $table->text('description');
+            $table->text('description')->nullable();
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('user_id')->references('user_id')->on('users');
+            $table->foreign('profile_id')->references('profile_id')->on('profiles');
             $table->foreign('competition_id')->references('competition_id')->on('competitions');
         });
     }

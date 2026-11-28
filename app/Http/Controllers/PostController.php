@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Competition;
 use App\Models\Post;
-use App\Models\User;
+use App\Models\Profile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
@@ -56,7 +56,7 @@ class PostController extends Controller
     public function edit(string $id)
     {
         $data['post'] = Post::findOrFail($id);
-        $data['users'] = User::all();
+        $data['profiles'] = Profile::all();
         $data['competitions'] = Competition::all();
         $data['page_title'] = 'Edit Post';
 
@@ -71,18 +71,18 @@ class PostController extends Controller
         $post = Post::findOrFail($id);
 
         $request->validate([
-            'user_id' => 'required|exists:users,user_id',
+            'profile_id' => 'required|exists:profiles,profile_id',
             'competition_id' => 'required|exists:competitions,competition_id',
             'quota' => 'required|integer|min:1',
             'filled_quota' => 'required|integer|min:0|lte:quota',
             'post_date' => 'required|date',
             'deadline' => 'required|date|after:post_date',
-            'description' => 'required',
+            'description' => 'nullable',
         ]);
 
         DB::beginTransaction();
         try {
-            $post->user_id = $request->user_id;
+            $post->profile_id = $request->profile_id;
             $post->competition_id = $request->competition_id;
             $post->quota = $request->quota;
             $post->filled_quota = $request->filled_quota;

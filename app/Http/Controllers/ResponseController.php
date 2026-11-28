@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Models\Profile;
 use App\Models\Response;
 use App\Models\RoleRequirement;
-use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
@@ -20,7 +20,7 @@ class ResponseController extends Controller
         $data['responses'] = Response::with([
             'post',
             'roleRequirement',
-            'user'
+            'profile'
         ])->get();
 
         return view('responses.index', $data);
@@ -50,7 +50,7 @@ class ResponseController extends Controller
         $data['response'] = Response::with([
             'post',
             'roleRequirement',
-            'user'
+            'profile'
         ])->findOrFail($id);
 
         $data['page_title'] = 'Show Response';
@@ -66,7 +66,7 @@ class ResponseController extends Controller
         $data['response'] = Response::findOrFail($id);
         $data['posts'] = Post::all();
         $data['role_requirements'] = RoleRequirement::all();
-        $data['users'] = User::all();
+        $data['profiles'] = Profile::all();
         $data['page_title'] = 'Edit Response';
 
         return view('responses.edit', $data);
@@ -82,7 +82,7 @@ class ResponseController extends Controller
         $request->validate([
             'post_id' => 'required|exists:posts,post_id',
             'role_requirement_id' => 'nullable|exists:role_requirements,role_requirement_id',
-            'user_id' => 'required|exists:users,user_id',
+            'profile_id' => 'required|exists:profiles,profile_id',
             'response_date' => 'required|date',
             'status' => 'required|in:Pending,Accepted,Rejected',
         ]);
@@ -91,7 +91,7 @@ class ResponseController extends Controller
         try {
             $response->post_id = $request->post_id;
             $response->role_requirement_id = $request->role_requirement_id;
-            $response->user_id = $request->user_id;
+            $response->profile_id = $request->profile_id;
             $response->response_date = $request->response_date;
             $response->status = $request->status;
             $response->save();

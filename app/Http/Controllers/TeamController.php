@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Competition;
 use App\Models\Post;
+use App\Models\Profile;
 use App\Models\Team;
 use App\Models\TeamMember;
-use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
@@ -33,7 +33,7 @@ class TeamController extends Controller
     {
         $data['competitions'] = Competition::all();
         $data['posts'] = Post::all();
-        $data['users'] = User::orderBy('name')->get();
+        $data['profiles'] = Profile::orderBy('nim')->get();
         $data['page_title'] = 'Create Team';
 
         return view('teams.create', $data);
@@ -48,7 +48,7 @@ class TeamController extends Controller
             'competition_id' => 'nullable|exists:competitions,competition_id',
             'post_id' => 'nullable|exists:posts,post_id',
             'members' => 'nullable|array',
-            'members.*.user_id' => 'required|distinct|exists:users,user_id',
+            'members.*.profile_id' => 'required|distinct|exists:profiles,profile_id',
             'members.*.team_role' => 'nullable|string|max:255',
             'members.*.status' => 'required|in:Active,Exited',
             'members.*.joined_at' => 'nullable|date',
@@ -66,7 +66,7 @@ class TeamController extends Controller
                 foreach ($request->members as $member) {
                     $teamMember = new TeamMember();
                     $teamMember->team_id = $team->team_id;
-                    $teamMember->user_id = $member['user_id'];
+                    $teamMember->profile_id = $member['profile_id'];
                     $teamMember->team_role = $member['team_role'];
                     $teamMember->status = $member['status'];
                     $teamMember->joined_at = $member['joined_at'];
@@ -93,7 +93,7 @@ class TeamController extends Controller
         $data['team'] = Team::with([
             'competition',
             'post',
-            'teamMembers.user'
+            'teamMembers.profile'
         ])->findOrFail($id);
 
         $data['page_title'] = 'Show Team';
@@ -109,7 +109,7 @@ class TeamController extends Controller
         $data['team'] = Team::with('teamMembers')->findOrFail($id);
         $data['competitions'] = Competition::all();
         $data['posts'] = Post::all();
-        $data['users'] = User::orderBy('name')->get();
+        $data['profiles'] = Profile::orderBy('nim')->get();
         $data['page_title'] = 'Edit Team';
 
         return view('teams.edit', $data);
@@ -127,7 +127,7 @@ class TeamController extends Controller
             'post_id' => 'nullable|exists:posts,post_id',
             'members' => 'required|array|min:1',
             'members.*.team_member_id' => 'nullable|integer|distinct',
-            'members.*.user_id' => 'required|distinct|exists:users,user_id',
+            'members.*.profile_id' => 'required|distinct|exists:profiles,profile_id',
             'members.*.team_role' => 'nullable|string|max:255',
             'members.*.status' => 'required|in:Active,Exited',
             'members.*.joined_at' => 'nullable|date',
@@ -156,7 +156,7 @@ class TeamController extends Controller
                     $teamMember->team_id = $team->team_id;
                 }
 
-                $teamMember->user_id = $member['user_id'];
+                $teamMember->profile_id = $member['profile_id'];
                 $teamMember->team_role = $member['team_role'] ?? null;
                 $teamMember->status = $member['status'];
                 $teamMember->joined_at = $member['joined_at'] ?? null;
