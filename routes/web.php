@@ -1,4 +1,4 @@
-?php
+<?php
 
 use App\Http\Controllers\BatchController;
 use App\Http\Controllers\CompetitionController;
