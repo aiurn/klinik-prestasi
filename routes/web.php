@@ -8,6 +8,8 @@ use App\Http\Controllers\MentorController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ResponseController;
 use App\Http\Controllers\RoleRequirementController;
+use App\Http\Controllers\TeamController;
+use App\Http\Controllers\TeamMemberController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +27,9 @@ Route::resource('mentors', MentorController::class);
 Route::resource('posts', PostController::class); // tanpa create
 Route::resource('role_requirements', RoleRequirementController::class); // tanpa create
 Route::resource('responses', ResponseController::class); // tanpa create
+
+Route::resource('teams', TeamController::class);
+Route::resource('team_members', TeamMemberController::class);
 
 Route::get('/users/majors/{faculty_id}', [UserController::class, 'getMajors'])->name('users.majors');
 Route::get('/users/next-code/{batch_id}', [UserController::class, 'getNextCode'])->name('users.next-code');

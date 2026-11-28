@@ -14,16 +14,17 @@ return new class extends Migration
         Schema::create('team_members', function (Blueprint $table) {
             $table->id('team_member_id');
 
-            $table->unsignedBigInteger('post_id')->nullable();
+            $table->unsignedBigInteger('team_id')->nullable();
+            $table->unsignedBigInteger('user_id')->nullable();
             
-            $table->string('required_role');
-            $table->string('required_skill');
-            $table->enum('slot_status', ['Open', 'Filled', 'Closed'])->default('Open');
-            $table->string('portfolio_requirement')->nullable();
+            $table->string('team_role')->nullable();
+            $table->enum('status', ['Active', 'Exited'])->default('Active');
+            $table->dateTime('joined_at')->nullable();
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('post_id')->references('post_id')->on('posts');
+            $table->foreign('team_id')->references('team_id')->on('teams');
+            $table->foreign('user_id')->references('user_id')->on('users');
         });
     }
 
