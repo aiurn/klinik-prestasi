@@ -10,6 +10,8 @@ use App\Models\Team;
 use App\Models\WorkReview;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use App\Mail\MentorAssignedMail;
+use Illuminate\Support\Facades\Mail;
 
 class MentoringRequestController extends Controller
 {
@@ -159,16 +161,29 @@ class MentoringRequestController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit($id)
     {
         $data['mentoringRequest'] = MentoringRequest::with([
+            'team.competition',
+            'team.teamMembers.user',
+            'mentor',
+            'batch',
             'brainstorming',
             'workReview'
         ])->findOrFail($id);
 
-        $data['teams'] = Team::all();
+        $data['teams'] = Team::with([
+            'competition',
+            'teamMembers.user'
+        ])->get();
+
         $data['mentors'] = Mentor::all();
-        $data['batches'] = Batch::all();
+
+        $data['batches'] = Batch::where(
+            'batch_id',
+            $data['mentoringRequest']->batch_id
+        )->get();
+
         $data['page_title'] = 'Edit Mentoring Request';
 
         return view('mentoring_requests.edit', $data);
@@ -312,9 +327,17 @@ class MentoringRequestController extends Controller
         return view('mentoring_requests.assign_mentor', $data);
     }
 
+
     public function storeMentor(Request $request, $id)
     {
-        $mentoringRequest = MentoringRequest::findOrFail($id);
+        $mentoringRequest = MentoringRequest::with([
+            'team.competition',
+            'team.teamMembers.user',
+            'mentor',
+            'batch',
+            'brainstorming',
+            'workReview'
+        ])->findOrFail($id);
 
         if ($mentoringRequest->mentor_id !== null) {
             return redirect()->route('mentoring_requests.index')
@@ -325,10 +348,196 @@ class MentoringRequestController extends Controller
             'mentor_id' => 'required|exists:mentors,mentor_id',
         ]);
 
+        // Assign mentor dan update status
         $mentoringRequest->mentor_id = $data['mentor_id'];
+        $mentoringRequest->mentoring_status = 'Sedang dicarikan mentor';
         $mentoringRequest->save();
 
-        return redirect()->route('mentoring_requests.index')
-            ->with('success', 'Mentor has been successfully assigned.');
+        // Ambil data mentor terbaru
+        $mentoringRequest->load('mentor');
+
+        // Ambil email seluruh anggota tim
+        $teamEmails = $mentoringRequest->team?->teamMembers
+            ->filter(
+                fn($member) =>
+                $member->status === 'Active' &&
+                    $member->user?->email
+            )
+            ->pluck('user.email')
+            ->unique()
+            ->values()
+            ->all() ?? [];
+
+        if (count($teamEmails) === 0) {
+            return redirect()->route('mentoring_requests.index')
+                ->with('warning', 'Mentor assigned successfully, but no team member email addresses were found.');
+        }
+
+        // Informasi kompetisi
+        $competition = $mentoringRequest->team?->competition;
+
+        // Informasi batch
+        $batch = $mentoringRequest->batch;
+
+        // Informasi anggota tim
+        $teamMembers = $mentoringRequest->team?->teamMembers
+            ->filter(fn($member) => $member->status === 'Active')
+            ->values()
+            ->map(function ($member) {
+                return [
+                    'name' => $member->user?->name ?? '-',
+                    'nim' => $member->user?->nim ?? '-',
+                    'role' => $member->team_role ?? '-',
+                ];
+            })
+            ->all() ?? [];
+
+        // Tentukan jenis mentoring
+        $mentoringType = '-';
+        $workLink = null;
+        $topics = null;
+
+        if ($mentoringRequest->workReview) {
+            $mentoringType = 'Work Review';
+            $workLink = $mentoringRequest->workReview->work_link;
+        } elseif ($mentoringRequest->brainstorming) {
+            $mentoringType = 'Brainstorming';
+            $topics = $mentoringRequest->brainstorming->topics;
+        }
+
+        // Siapkan data untuk template email
+        $emailData = [
+            'competitionName' => $competition->competition_name ?? '-',
+            'competitionYear' => $competition->year ?? '-',
+            'organizingInstitution' => $competition->organizing_institution ?? '-',
+            'cluster' => $competition->cluster ?? '-',
+
+            'mentorName' => $mentoringRequest->mentor->name,
+            'mentorPhone' => $mentoringRequest->mentor->phone_number ?? '-',
+            'mentorEmail' => $mentoringRequest->mentor->email ?? '-',
+
+            'mentoringType' => $mentoringType,
+            'workLink' => $workLink,
+            'topics' => $topics,
+
+            'teamMembers' => $teamMembers,
+            'competitionStage' => $mentoringRequest->competition_stage,
+            'deadline' => \Carbon\Carbon::parse($mentoringRequest->deadline)->format('F j, Y'),
+
+            'scheduleClose' => $batch?->schedule_close
+                ? \Carbon\Carbon::parse($batch->schedule_close)->format('F j, Y')
+                : '-',
+
+            'cabinetName' => $batch->cabinet ?? 'Kolaborasi',
+        ];
+
+        // Kirim email notifikasi
+        try {
+            Mail::to($teamEmails)->send(
+                new MentorAssignedMail($emailData)
+            );
+
+            return redirect()->route('mentoring_requests.index')
+                ->with('success', 'Mentor assigned successfully and notification emails have been sent to the team.');
+        } catch (\Throwable $e) {
+            return redirect()->route('mentoring_requests.index')
+                ->with('error', 'Mentor was assigned, but the notification email could not be sent. Please check your email configuration.');
+        }
+    }
+
+    public function sendEmail($id)
+    {
+        $mentoringRequest = MentoringRequest::with([
+            'team.competition',
+            'team.teamMembers.user',
+            'mentor',
+            'batch',
+            'brainstorming',
+            'workReview'
+        ])->findOrFail($id);
+
+        // Pastikan mentor sudah ditetapkan
+        if (!$mentoringRequest->mentor) {
+            return redirect()->back()
+                ->with('error', 'Please assign a mentor first.');
+        }
+
+        // Ambil email seluruh anggota tim
+        $teamEmails = $mentoringRequest->team?->teamMembers
+            ->filter(
+                fn($member) =>
+                $member->status === 'Active' &&
+                    $member->user?->email
+            )
+            ->pluck('user.email')
+            ->unique()
+            ->values()
+            ->all() ?? [];
+
+        if (count($teamEmails) === 0) {
+            return redirect()->back()
+                ->with('error', 'No team member email addresses found.');
+        }
+
+        // Informasi kompetisi
+        $competition = $mentoringRequest->team?->competition;
+
+        // Informasi batch
+        $batch = $mentoringRequest->batch;
+
+        // Informasi anggota tim
+        $teamMembers = $mentoringRequest->team?->teamMembers
+            ->filter(fn($member) => $member->status === 'Active')
+            ->values()
+            ->map(function ($member) {
+                return [
+                    'name' => $member->user?->name ?? '-',
+                    'nim' => $member->user?->nim ?? '-',
+                    'role' => $member->team_role ?? '-',
+                ];
+            })
+            ->all() ?? [];
+
+        // Tentukan jenis mentoring
+        $mentoringType = '-';
+        $workLink = null;
+        $topics = null;
+
+        if ($mentoringRequest->workReview) {
+            $mentoringType = 'Work Review';
+            $workLink = $mentoringRequest->workReview->work_link;
+        } elseif ($mentoringRequest->brainstorming) {
+            $mentoringType = 'Brainstorming';
+            $topics = $mentoringRequest->brainstorming->topics;
+        }
+
+        // Siapkan data untuk template email
+        $data = [
+            'competitionName' => $competition->competition_name ?? '-',
+            'competitionYear' => $competition->year ?? '-',
+            'organizingInstitution' => $competition->organizing_institution ?? '-',
+            'cluster' => $competition->cluster ?? '-',
+
+            'mentorName' => $mentoringRequest->mentor->name,
+            'mentorPhone' => $mentoringRequest->mentor->phone_number ?? '-',
+            'mentorEmail' => $mentoringRequest->mentor->email ?? '-',
+
+            'mentoringType' => $mentoringType,
+            'workLink' => $workLink,
+            'topics' => $topics,
+
+            'teamMembers' => $teamMembers,
+            'competitionStage' => $mentoringRequest->competition_stage,
+            'deadline' => $mentoringRequest->deadline,
+
+            'scheduleClose' => $batch->schedule_close ?? '-',
+            'cabinetName' => $batch->cabinet ?? 'Kolaborasi',
+        ];
+
+        // Kirim email ke seluruh anggota tim
+        Mail::to($teamEmails)->send(new MentorAssignedMail($data));
+
+        return redirect()->back()
+            ->with('success', 'Notification email has been sent successfully.');
     }
 }

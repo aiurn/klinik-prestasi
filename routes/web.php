@@ -32,6 +32,7 @@ Route::resource('teams', TeamController::class);
 Route::resource('mentoring_requests', MentoringRequestController::class);
 Route::get('mentoring_requests/{id}/assign-mentor',[MentoringRequestController::class, 'assignMentor'])->name('mentoring_requests.assign_mentor');
 Route::post('mentoring_requests/{id}/assign-mentor',[MentoringRequestController::class, 'storeMentor'])->name('mentoring_requests.store_mentor');
+Route::post('mentoring_requests/{id}/send-email',[MentoringRequestController::class, 'sendEmail'])->name('mentoring_requests.send_email');
 
 Route::get('/users/majors/{faculty_id}', [UserController::class, 'getMajors'])->name('users.majors');
 Route::get('/users/next-code/{batch_id}', [UserController::class, 'getNextCode'])->name('users.next-code');
