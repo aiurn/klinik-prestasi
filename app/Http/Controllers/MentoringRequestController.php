@@ -61,7 +61,7 @@ class MentoringRequestController extends Controller
         $data['teams'] = Team::with([
             'competition',
             'post',
-            'teamMembers.profile'
+            'teamMembers.profile.user'
         ])->get();
 
         $data['mentors'] = Mentor::all();
@@ -161,11 +161,12 @@ class MentoringRequestController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
+
     public function edit($id)
     {
         $data['mentoringRequest'] = MentoringRequest::with([
             'team.competition',
-            'team.teamMembers.profile',
+            'team.teamMembers.profile.user',
             'mentor',
             'batch',
             'brainstorming',
@@ -174,7 +175,7 @@ class MentoringRequestController extends Controller
 
         $data['teams'] = Team::with([
             'competition',
-            'teamMembers.profile'
+            'teamMembers.profile.user'
         ])->get();
 
         $data['mentors'] = Mentor::all();
@@ -188,6 +189,7 @@ class MentoringRequestController extends Controller
 
         return view('mentoring_requests.edit', $data);
     }
+
 
     /**
      * Update the specified resource in storage.

@@ -127,8 +127,8 @@
                             @forelse ($mentoringRequest->team?->teamMembers ?? [] as $index => $member)
                                 <tr class="text-center">
                                     <td>{{ $index + 1 }}</td>
-                                    <td>{{ $member->user->name ?? '-' }}</td>
-                                    <td>{{ $member->user->email ?? '-' }}</td>
+                                    <td>{{ $member->profile->user->name ?? '-' }}</td>
+                                    <td>{{ $member->profile->user->email ?? '-' }}</td>
                                     <td>{{ $member->team_role ?? '-' }}</td>
                                     <td>
                                         @if ($member->status == 'Active')

@@ -319,7 +319,7 @@
                         membersHtml += `
                             <tr class="text-center">
                                 <td>${index + 1}</td>
-                                <td>${member.user ? member.user.name : '-'}</td>
+                                <td>${member.profile.user ? member.profile.user.name : '-'}</td>
                                 <td>${member.team_role ?? '-'}</td>
                                 <td>
                                     <span class="badge ${
