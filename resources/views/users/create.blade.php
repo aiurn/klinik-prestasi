@@ -114,7 +114,7 @@
 
                             <div class="mb-3">
                                 <label for="faculty_id" class="form-label">
-                                    Faculty<span class="text-danger">*</span>
+                                    Faculty <span class="text-danger">*</span>
                                 </label>
                                 <select class="form-select @error('faculty_id') is-invalid @enderror"
                                     id="faculty_id"
@@ -133,7 +133,9 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="major_id" class="form-label">Major</label>
+                                <label for="major_id" class="form-label">
+                                    Major <span class="text-danger">*</span>
+                                </label>
                                 <select class="form-select @error('major_id') is-invalid @enderror"
                                     id="major_id"
                                     name="major_id"
