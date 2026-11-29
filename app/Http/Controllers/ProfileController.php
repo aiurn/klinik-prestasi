@@ -209,7 +209,7 @@ class ProfileController extends Controller
         }
     }
 
-    
+
     public function getMajors($faculty_id)
     {
         $majors = Major::where('faculty_id', $faculty_id)
@@ -223,12 +223,12 @@ class ProfileController extends Controller
     {
         $batch = Batch::findOrFail($batch_id);
 
-        $totalUsers = User::withTrashed()
+        $totalProfiles = Profile::withTrashed()
             ->where('batch_id', $batch_id)
             ->count();
 
         $yearCode = $batch->year - 2002;
-        $sequence = $totalUsers + 1;
+        $sequence = $totalProfiles + 1;
 
         return 'F' . sprintf('%02d', $yearCode) . sprintf('%05d', $sequence);
     }
