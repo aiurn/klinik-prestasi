@@ -171,5 +171,16 @@
 
         </div>
 
+        <form action="{{ route('logout') }}" method="POST">
+    @csrf
+
+    <button type="submit" class="nav_link logout_button">
+        <span class="navlink_icon">
+            <i class="bx bx-log-out"></i>
+        </span>
+        <span class="navlink">Logout</span>
+    </button>
+</form>
+
     </div>
 </nav>

@@ -2228,3 +2228,17 @@ body {
         width: 100%;
     }
 }
+
+
+.logout_button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+}
+
+.logout_button:hover {
+    color: #4070F4;
+}
