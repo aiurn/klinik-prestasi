@@ -24,7 +24,7 @@
                         <div class="col">
                             <div class="mb-3">
                                 <label for="competition_id" class="form-label">
-                                    Competition <span class="text-danger">*</span>
+                                    Competition 
                                 </label>
                                 <select name="competition_id" id="competition_id"
                                     class="form-select @error('competition_id') is-invalid @enderror">
