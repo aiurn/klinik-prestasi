@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id('major_id');
             $table->unsignedBigInteger('faculty_id')->nullable();
 
-            $table->string('code', 3)->unique();
+            $table->string('code', 4)->unique();
             $table->string('name');
             $table->timestamps();
             $table->softDeletes();

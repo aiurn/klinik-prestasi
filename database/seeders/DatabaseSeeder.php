@@ -117,6 +117,13 @@ class DatabaseSeeder extends Seeder
             'updated_at' => $now,
         ], 'faculty_id');
 
+        $faculty13 = DB::table('faculties')->insertGetId([
+            'code' => 'J',
+            'name' => 'Sekolah Vokasi',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ], 'faculty_id');
+
 
 
         /*
@@ -1406,71 +1413,6 @@ class DatabaseSeeder extends Seeder
             'faculty_id' => $faculty13,
             'code' => 'JW41',
             'name' => 'Teknologi Produksi dan Pengembangan Masyarakat Pertanian',
-            'created_at' => $now,
-            'updated_at' => $now,
-        ], 'major_id');
-
-        // Sekolah Pascasarjana (P)
-        $major160 = DB::table('majors')->insertGetId([
-            'faculty_id' => $faculty14,
-            'code' => 'P051',
-            'name' => 'Bioteknologi',
-            'created_at' => $now,
-            'updated_at' => $now,
-        ], 'major_id');
-
-        $major161 = DB::table('majors')->insertGetId([
-            'faculty_id' => $faculty14,
-            'code' => 'P052',
-            'name' => 'Ilmu Pengelolaan Sumberdaya Alam dan Lingkungan',
-            'created_at' => $now,
-            'updated_at' => $now,
-        ], 'major_id');
-
-        $major162 = DB::table('majors')->insertGetId([
-            'faculty_id' => $faculty14,
-            'code' => 'P053',
-            'name' => 'Primatologi',
-            'created_at' => $now,
-            'updated_at' => $now,
-        ], 'major_id');
-
-        $major163 = DB::table('majors')->insertGetId([
-            'faculty_id' => $faculty14,
-            'code' => 'P054',
-            'name' => 'Pengembangan Industri Kecil Menengah',
-            'created_at' => $now,
-            'updated_at' => $now,
-        ], 'major_id');
-
-        $major164 = DB::table('majors')->insertGetId([
-            'faculty_id' => $faculty14,
-            'code' => 'P055',
-            'name' => 'Logistik Agro-Maritim',
-            'created_at' => $now,
-            'updated_at' => $now,
-        ], 'major_id');
-
-        $major165 = DB::table('majors')->insertGetId([
-            'faculty_id' => $faculty14,
-            'code' => 'P062',
-            'name' => 'Ilmu Pengelolaan Sumberdaya Alam dan Lingkungan',
-            'created_at' => $now,
-            'updated_at' => $now,
-        ], 'major_id');
-
-        $major166 = DB::table('majors')->insertGetId([
-            'faculty_id' => $faculty14,
-            'code' => 'P063',
-            'name' => 'Primatologi',
-            'created_at' => $now,
-            'updated_at' => $now,
-        ], 'major_id');
-
-        $major167 = DB::table('majors')->insertGetId([
-            'faculty_id' => $faculty14,
-            'code' => 'P091',
-            'name' => 'Pendidikan Profesi Insinyur (PPI)',
             'created_at' => $now,
             'updated_at' => $now,
         ], 'major_id');
