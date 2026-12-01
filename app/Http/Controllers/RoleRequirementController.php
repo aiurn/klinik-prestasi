@@ -67,7 +67,7 @@ class RoleRequirementController extends Controller
         $role_requirement = RoleRequirement::findOrFail($id);
 
         $request->validate([
-            'post_id' => 'nullable|exists:posts,post_id',
+            'post_id' => 'required|exists:posts,post_id',
             'required_role' => 'required|string',
             'required_skill' => 'required|string',
             'slot_status' => 'required|in:Open,Filled,Closed',

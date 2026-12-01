@@ -81,7 +81,7 @@
                                         data-bs-placement="left"
                                         title="Student">
                                         <i class="fa-solid fa-user me-2"></i>
-                                        {{ $team->post->user->name ?? '-' }}
+                                        {{ $team->post->profile->user?->name ?? '-' }}
                                     </div>
 
                                     <div class="text-sm mb-3"
@@ -168,7 +168,7 @@
                                             data-bs-placement="left"
                                             title="Student">
                                             <i class="fa-solid fa-user me-2"></i>
-                                            {{ $member->user->name ?? '-' }}
+                                            {{ $member->profile->user->name ?? '-' }}
                                         </div>
 
                                         <div class="text-sm mb-3"

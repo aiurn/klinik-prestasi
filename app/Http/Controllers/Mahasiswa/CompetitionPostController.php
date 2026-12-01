@@ -12,13 +12,18 @@ class CompetitionPostController extends Controller
 {
     public function index(Request $request)
     {
+        // Mengambil profil mahasiswa yang sedang login
+        $profileId = auth()->user()->profile->profile_id;
+
         // Mengambil kata pencarian, filter, dan urutan dari URL
         $search = $request->input('search');
         $cluster = $request->input('cluster');
         $sort = $request->input('sort', 'latest');
 
         // Query lowongan yang masih tersedia
+        // Tidak menampilkan postingan milik mahasiswa yang sedang login
         $query = Post::with('competition')
+            ->where('profile_id', '!=', $profileId)
             ->whereDate('deadline', '>=', today())
             ->whereColumn('filled_quota', '<', 'quota');
 
@@ -47,8 +52,9 @@ class CompetitionPostController extends Controller
         $competitions = $query->paginate(9)->withQueryString();
 
         // Mengambil pilihan cluster untuk filter
-        $clusters = Competition::whereHas('posts', function ($q) {
-            $q->whereDate('deadline', '>=', today())
+        $clusters = Competition::whereHas('posts', function ($q) use ($profileId) {
+            $q->where('profile_id', '!=', $profileId)
+                ->whereDate('deadline', '>=', today())
                 ->whereColumn('filled_quota', '<', 'quota');
         })
             ->whereNotNull('cluster')
@@ -83,6 +89,7 @@ class CompetitionPostController extends Controller
         // Posisi yang sudah pernah diajukan mahasiswa
         $appliedRoleIds = Response::where('profile_id', $profile->profile_id)
             ->where('post_id', $post->post_id)
+            ->whereIn('status', ['Pending', 'Accepted'])
             ->pluck('role_requirement_id')
             ->toArray();
 
@@ -131,9 +138,11 @@ class CompetitionPostController extends Controller
 
         // Mencegah mahasiswa mengajukan posisi yang sama dua kali
         $alreadyApplied = Response::where('profile_id', $profile->profile_id)
+            ->where('post_id', $post->post_id)
             ->where('role_requirement_id', $role->role_requirement_id)
+            ->whereIn('status', ['Pending', 'Accepted'])
             ->exists();
-
+            
         if ($alreadyApplied) {
             return back()->with('error', 'Kamu sudah pernah mengajukan posisi ini.');
         }

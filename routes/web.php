@@ -15,10 +15,12 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\Mahasiswa\CompetitionPostController;
 use App\Http\Controllers\Mahasiswa\ApplicationHistoryController;
+use App\Http\Controllers\Mahasiswa\CompetitionMahasiswaController;
 use App\Http\Controllers\Mahasiswa\TeamMahasiswaController;
 use App\Http\Controllers\Mahasiswa\MentoringRequestMahasiswaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Mahasiswa\DashboardController;
+use App\Http\Controllers\Mahasiswa\PostMahasiswaController;
 
 // Authentication
 Route::middleware('guest')->group(function () {
@@ -71,12 +73,24 @@ Route::middleware('auth')->group(function () {
         ->name('mahasiswa.')
         ->middleware('role:mahasiswa')
         ->group(function () {
-            Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+            Route::get('/dashboard', [DashboardController::class, 'index'])
+                ->name('dashboard');
+
+            // Buat kompetisi
+            Route::get('/competitions/create', [CompetitionMahasiswaController::class, 'create'])
+                ->name('competitions.create');
+
+            Route::post('/competitions', [CompetitionMahasiswaController::class, 'store'])
+                ->name('competitions.store');
+
+            // Katalog kompetisi
             Route::get('/competitions', [CompetitionPostController::class, 'index'])
                 ->name('competitions.index');
+
             Route::get('/competitions/{postId}', [CompetitionPostController::class, 'show'])
                 ->name('competitions.show');
+
             Route::post('/competitions/{postId}/apply', [CompetitionPostController::class, 'store'])
                 ->name('competitions.apply');
 
@@ -91,5 +105,23 @@ Route::middleware('auth')->group(function () {
 
             Route::post('/mentoring', [MentoringRequestMahasiswaController::class, 'store'])
                 ->name('mentoring.store');
+
+            Route::get('/posts/create', [PostMahasiswaController::class, 'create'])
+                ->name('posts.create');
+
+            Route::post('/posts/store', [PostMahasiswaController::class, 'store'])
+                ->name('posts.store');
+
+            Route::get('/posts', [PostMahasiswaController::class, 'index'])
+                ->name('posts.index');
+
+            Route::get('/posts/{postId}', [PostMahasiswaController::class, 'show'])
+                ->name('posts.show');
+
+            Route::post('/posts/{postId}/responses/{responseId}/accept', [PostMahasiswaController::class, 'accept'])
+                ->name('posts.responses.accept');
+
+            Route::post('/posts/{postId}/responses/{responseId}/reject', [PostMahasiswaController::class, 'reject'])
+                ->name('posts.responses.reject');
         });
 });

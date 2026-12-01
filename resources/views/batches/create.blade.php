@@ -21,7 +21,7 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col">
-                            <div class="mb-3">
+                            {{-- <div class="mb-3">
                                 <label for="year" class="form-label">Batch Year <span class="text-danger">*</span></label>
                                 <input type="number"
                                     class="form-control @error('year') is-invalid @enderror"
@@ -32,7 +32,7 @@
                                 @error('year')
                                     <span class="text-danger">{{ $message }}</span>
                                 @enderror
-                            </div>
+                            </div> --}}
 
                             <div class="mb-3">
                                 <label for="cabinet" class="form-label">Cabinet <span class="text-danger">*</span></label>

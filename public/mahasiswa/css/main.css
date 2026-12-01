@@ -2242,3 +2242,91 @@ body {
 .logout_button:hover {
     color: #4070F4;
 }
+
+
+
+/* MODAL PROFIL MAHASISWA */
+.modal-content {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    padding: 22px 25px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.modal-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #222;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-footer {
+    padding: 15px 25px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.modal-profile-portfolio {
+    background: #f0f4ff;
+    border: 1px solid #dce6ff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.modal-profile-portfolio h6 {
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.modal-profile-portfolio a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #4070F4;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.modal-profile-portfolio a:hover {
+    background: #315bd0;
+    color: white;
+}
+
+.modal-profile-item {
+    margin-bottom: 18px;
+}
+
+.modal-profile-item h6 {
+    font-size: 12px;
+    color: #888;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.modal-profile-item p {
+    font-size: 15px;
+    color: #222;
+    font-weight: 500;
+    margin: 0;
+}
+
+.modal-footer .btn-secondary {
+    background: #f1f3f5;
+    color: #555;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 8px;
+}

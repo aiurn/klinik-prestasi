@@ -80,35 +80,33 @@
                 </a>
             </li>
 
+            <li class="item">
+                <a href="{{ route('mahasiswa.posts.index') }}"
+                class="nav_link {{ request()->routeIs('mahasiswa.posts.*') ? 'active' : '' }}">
+
+                    <span class="navlink_icon">
+                        <i class="bx bx-user-plus"></i>
+                    </span>
+
+                    <span class="navlink">Postingan Rekrutmen</span>
+                </a>
+            </li>
+
             @php
                 $mentoringAktif = request()->routeIs('mahasiswa.mentoring.*');
             @endphp
 
             <li class="item">
-                <div class="nav_link submenu_item">
+                <a href="{{ route('mahasiswa.mentoring.index') }}"
+                    class="nav_link {{ request()->routeIs('mahasiswa.mentoring.*') ? 'active' : '' }}">
+
                     <span class="navlink_icon">
                         <i class="bx bxs-graduation"></i>
                     </span>
 
                     <span class="navlink">Mentoring</span>
 
-                    <i class="bx bx-chevron-right arrow-left"></i>
-                </div>
-
-                <ul class="menu_items submenu">
-                    <a href="{{ route('mahasiswa.mentoring.index') }}"
-                    class="nav_link sublink {{ $mentoringAktif ? 'active' : '' }}">
-                        <span>Permintaan Mentoring</span>
-                    </a>
-
-                    <a href="#" class="nav_link sublink">
-                        <span>Sesi Mentoring</span>
-                    </a>
-
-                    <a href="#" class="nav_link sublink">
-                        <span>Evaluasi dan Review</span>
-                    </a>
-                </ul>
+                </a>
             </li>
 
             {{-- AKTIVITAS --}}

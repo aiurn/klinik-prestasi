@@ -45,7 +45,7 @@ class TeamController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'competition_id' => 'nullable|exists:competitions,competition_id',
+            'competition_id' => 'required|exists:competitions,competition_id',
             'post_id' => 'nullable|exists:posts,post_id',
             'members' => 'nullable|array',
             'members.*.profile_id' => 'required|distinct|exists:profiles,profile_id',
@@ -92,9 +92,11 @@ class TeamController extends Controller
     {
         $data['team'] = Team::with([
             'competition',
-            'post',
-            'teamMembers.profile'
+            'post.profile.user',
+            'teamMembers.profile.user'
         ])->findOrFail($id);
+
+        // dd($data);
 
         $data['page_title'] = 'Show Team';
 
@@ -123,7 +125,7 @@ class TeamController extends Controller
         $team = Team::with('teamMembers')->findOrFail($id);
 
         $request->validate([
-            'competition_id' => 'nullable|exists:competitions,competition_id',
+            'competition_id' => 'required|exists:competitions,competition_id',
             'post_id' => 'nullable|exists:posts,post_id',
             'members' => 'required|array|min:1',
             'members.*.team_member_id' => 'nullable|integer|distinct',

@@ -35,7 +35,7 @@ class BatchController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'year' => 'required|integer|between:2000,2100',
+            // 'year' => 'required|integer|between:2000,2100',
             'cabinet' => 'required',
             'schedule_open' => 'required|date|after_or_equal:2000-01-01|before:2100-01-01',
             'schedule_close' => 'required|date|after:schedule_open|after_or_equal:2000-01-01|before:2100-01-01',
@@ -45,7 +45,7 @@ class BatchController extends Controller
 
         try {
             $batch = new Batch();
-            $batch->year = $request->year;
+            $batch->year = date('Y', strtotime($request->schedule_open));
             $batch->cabinet = $request->cabinet;
             $batch->schedule_open = $request->schedule_open;
             $batch->schedule_close = $request->schedule_close;
@@ -90,7 +90,7 @@ class BatchController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'year' => 'required|integer|between:2000,2100',
+            // 'year' => 'required|integer|between:2000,2100',
             'cabinet' => 'required',
             'schedule_open' => 'required|date|after_or_equal:2000-01-01|before:2100-01-01',
             'schedule_close' => 'required|date|after:schedule_open|after_or_equal:2000-01-01|before:2100-01-01',
@@ -100,7 +100,7 @@ class BatchController extends Controller
 
         try {
             $batch = Batch::findOrFail($id);
-            $batch->year = $request->year;
+            $batch->year = date('Y', strtotime($request->schedule_open));
             $batch->cabinet = $request->cabinet;
             $batch->schedule_open = $request->schedule_open;
             $batch->schedule_close = $request->schedule_close;
