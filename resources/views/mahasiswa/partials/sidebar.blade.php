@@ -1,4 +1,4 @@
-<nav class="sidebar">
+<nav class="sidebar" id="sidebar" aria-label="Menu utama">
     <div class="menu_content">
 
         {{-- BRAND ORGANISASI --}}
@@ -19,7 +19,7 @@
         </div>
 
         {{-- MENU UTAMA --}}
-        <ul class="menu_items">
+        <ul class="menu_items sidebar_main">
 
             <div class="menu_title">Menu Utama</div>
 
@@ -28,7 +28,7 @@
                 <a href="{{ route('mahasiswa.dashboard') }}"
                    class="nav_link {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}">
 
-                    <span class="navlink_icon">
+                    <span class="navlink_icon" title="Dashboard">
                         <i class="bx bx-home-alt"></i>
                     </span>
 
@@ -43,11 +43,11 @@
 
             <li class="item">
                 <div class="nav_link submenu_item">
-                    <span class="navlink_icon">
+                    <span class="navlink_icon" title="Kompetisi">
                         <i class="bx bx-trophy"></i>
                     </span>
 
-                    <span class="navlink">Kompetisi</span>
+                    <span class="navlink">Community Hub</span>
 
                     <i class="bx bx-chevron-right arrow-left"></i>
                 </div>
@@ -57,9 +57,12 @@
                     class="nav_link sublink {{ request()->routeIs('mahasiswa.competitions.index') ? 'active' : '' }}">
                         <span>Semua Kompetisi</span>
                     </a>
-                </ul>
-                
-                <ul class="menu_items submenu">
+
+                    <a href="{{ route('mahasiswa.posts.index') }}"
+                    class="nav_link sublink {{ request()->routeIs('mahasiswa.posts.*') ? 'active' : '' }}">
+                        <span>Postingan Rekrutmen</span>
+                    </a>
+
                     <a href="{{ route('mahasiswa.applications.index') }}"
                     class="nav_link sublink {{ request()->routeIs('mahasiswa.applications.*') ? 'active' : '' }}">
                         <span>Riwayat Pengajuan</span>
@@ -72,23 +75,11 @@
                 <a href="{{ route('mahasiswa.teams.index') }}"
                 class="nav_link {{ request()->routeIs('mahasiswa.teams.*') ? 'active' : '' }}">
 
-                    <span class="navlink_icon">
+                    <span class="navlink_icon" title="Tim Saya">
                         <i class="bx bx-group"></i>
                     </span>
 
                     <span class="navlink">Tim Saya</span>
-                </a>
-            </li>
-
-            <li class="item">
-                <a href="{{ route('mahasiswa.posts.index') }}"
-                class="nav_link {{ request()->routeIs('mahasiswa.posts.*') ? 'active' : '' }}">
-
-                    <span class="navlink_icon">
-                        <i class="bx bx-user-plus"></i>
-                    </span>
-
-                    <span class="navlink">Postingan Rekrutmen</span>
                 </a>
             </li>
 
@@ -100,7 +91,7 @@
                 <a href="{{ route('mahasiswa.mentoring.index') }}"
                     class="nav_link {{ request()->routeIs('mahasiswa.mentoring.*') ? 'active' : '' }}">
 
-                    <span class="navlink_icon">
+                    <span class="navlink_icon" title="Mentoring">
                         <i class="bx bxs-graduation"></i>
                     </span>
 
@@ -112,7 +103,7 @@
             {{-- AKTIVITAS --}}
             {{-- <li class="item">
                 <div class="nav_link submenu_item">
-                    <span class="navlink_icon">
+                    <span class="navlink_icon" title="Aktivitas">
                         <i class="bx bx-file"></i>
                     </span>
 
@@ -135,51 +126,42 @@
         </ul>
 
 
-        {{-- PENGATURAN AKUN --}}
-        <ul class="menu_items">
+        {{-- FOOTER SIDEBAR: Profil + Logout (alur normal, tidak menimpa menu) --}}
+        <div class="sidebar_footer">
 
-            <div class="menu_title">Akun</div>
+            <ul class="menu_items">
 
-            {{-- PROFIL --}}
-            <li class="item">
-                <a href="{{ route('mahasiswa.profile.edit') }}"
-                   class="nav_link {{ request()->routeIs('mahasiswa.profile.*') ? 'active' : '' }}">
-                    <span class="navlink_icon">
-                        <i class="bx bx-user"></i>
-                    </span>
+                <div class="menu_title">Akun</div>
 
-                    <span class="navlink">Profil Saya</span>
-                </a>
-            </li>
+                {{-- PROFIL --}}
+                <li class="item">
+                    <a href="{{ route('mahasiswa.profile.edit') }}"
+                       class="nav_link {{ request()->routeIs('mahasiswa.profile.*') ? 'active' : '' }}">
+                        <span class="navlink_icon" title="Profil Saya">
+                            <i class="bx bx-user"></i>
+                        </span>
 
-        </ul>
+                        <span class="navlink">Profil Saya</span>
+                    </a>
+                </li>
 
+                {{-- LOGOUT --}}
+                <li class="item">
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
 
-        {{-- EXPAND / COLLAPSE SIDEBAR --}}
-        <div class="bottom_content">
+                        <button type="submit" class="nav_link logout_button">
+                            <span class="navlink_icon" title="Logout">
+                                <i class="bx bx-log-out"></i>
+                            </span>
+                            <span class="navlink">Logout</span>
+                        </button>
+                    </form>
+                </li>
 
-            <div class="bottom expand_sidebar">
-                <span>Expand</span>
-                <i class="bx bx-log-in"></i>
-            </div>
-
-            <div class="bottom collapse_sidebar">
-                <span>Collapse</span>
-                <i class="bx bx-log-out"></i>
-            </div>
+            </ul>
 
         </div>
-
-        <form action="{{ route('logout') }}" method="POST">
-    @csrf
-
-    <button type="submit" class="nav_link logout_button">
-        <span class="navlink_icon">
-            <i class="bx bx-log-out"></i>
-        </span>
-        <span class="navlink">Logout</span>
-    </button>
-</form>
 
     </div>
 </nav>

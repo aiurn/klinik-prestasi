@@ -53,7 +53,33 @@
             </div>
         </div>
 
-        @if ($timSaya->isNotEmpty())
+        @if (!$batch)
+
+            {{-- Di luar periode batch: pengajuan ditutup --}}
+            <div class="mentoring_no_team">
+                <i class='bx bx-time-five'></i>
+                <h4>Pengajuan Sedang Ditutup</h4>
+                <p>
+                    Permintaan mentoring hanya dapat diajukan pada periode batch aktif.
+                    Saat ini belum ada batch yang dibuka. Pantau informasi dari admin
+                    Klinik Prestasi.
+                </p>
+            </div>
+
+        @elseif ($timSaya->isNotEmpty())
+
+            <div class="mentoring_alert info">
+                <i class='bx bx-calendar-check'></i>
+                <span>
+                    Periode batch aktif:
+                    <strong>
+                        {{ \Carbon\Carbon::parse($batch->schedule_open)->format('d M Y') }}
+                        &ndash;
+                        {{ \Carbon\Carbon::parse($batch->schedule_close)->format('d M Y') }}
+                    </strong>
+                    &middot; deadline harus berada dalam periode ini.
+                </span>
+            </div>
 
             <form action="{{ route('mahasiswa.mentoring.store') }}" method="POST">
                 @csrf
@@ -74,6 +100,24 @@
                                 </option>
                             @endforeach
                         </select>
+                    </div>
+
+                    <div class="mentoring_form_group">
+                        <label for="mentoring_type">Jenis Mentoring</label>
+
+                        <select name="mentoring_type" id="mentoring_type" required>
+                            <option value="">Pilih jenis mentoring</option>
+                            <option value="Brainstorming"
+                                {{ old('mentoring_type') === 'Brainstorming' ? 'selected' : '' }}>
+                                Brainstorming
+                            </option>
+                            <option value="Work Review"
+                                {{ old('mentoring_type') === 'Work Review' ? 'selected' : '' }}>
+                                Work Review
+                            </option>
+                        </select>
+
+                        <small class="form_hint" id="mentoring_type_hint"></small>
                     </div>
 
                     <div class="mentoring_form_group">
@@ -99,8 +143,40 @@
                             id="deadline"
                             value="{{ old('deadline') }}"
                             min="{{ today()->format('Y-m-d') }}"
+                            max="{{ \Carbon\Carbon::parse($batch->schedule_close)->format('Y-m-d') }}"
                             required
                         >
+                    </div>
+
+                    {{-- Brainstorming: topik --}}
+                    <div class="mentoring_form_group full_width" id="brainstorming_field" hidden>
+                        <label for="topics">Topik Brainstorming</label>
+
+                        <textarea
+                            name="topics"
+                            id="topics"
+                            rows="3"
+                            maxlength="2000"
+                            placeholder="Tulis topik atau ide yang ingin didiskusikan bersama mentor..."
+                        >{{ old('topics') }}</textarea>
+                    </div>
+
+                    {{-- Work Review: tautan karya --}}
+                    <div class="mentoring_form_group full_width" id="work_review_field" hidden>
+                        <label for="work_link">Tautan Karya</label>
+
+                        <input
+                            type="url"
+                            name="work_link"
+                            id="work_link"
+                            value="{{ old('work_link') }}"
+                            maxlength="255"
+                            placeholder="https://drive.google.com/..."
+                        >
+
+                        <small class="form_hint">
+                            Pastikan tautan dapat diakses oleh mentor (atur akses &ldquo;siapa saja yang memiliki tautan&rdquo;).
+                        </small>
                     </div>
 
                     <div class="mentoring_form_group full_width">
@@ -110,6 +186,7 @@
                             name="notes"
                             id="notes"
                             rows="4"
+                            maxlength="2000"
                             placeholder="Jelaskan kebutuhan, kendala, atau hal yang ingin didiskusikan bersama mentor..."
                         >{{ old('notes') }}</textarea>
                     </div>
@@ -167,25 +244,24 @@
                             </h4>
 
                             @if ($item->mentoring_status === 'Diajukan')
-                                <span class="mentoring_status submitted">
-                                    Diajukan
-                                </span>
+                                <span class="mentoring_status submitted">Diajukan</span>
                             @elseif ($item->mentoring_status === 'Sedang dicarikan mentor')
-                                <span class="mentoring_status searching">
-                                    Sedang dicarikan mentor
-                                </span>
+                                <span class="mentoring_status searching">Sedang dicarikan mentor</span>
                             @elseif ($item->mentoring_status === 'Closed')
-                                <span class="mentoring_status closed">
-                                    Closed
-                                </span>
+                                <span class="mentoring_status closed">Closed</span>
                             @else
-                                <span class="mentoring_status">
-                                    {{ $item->mentoring_status }}
-                                </span>
+                                <span class="mentoring_status">{{ $item->mentoring_status }}</span>
                             @endif
                         </div>
 
                         <div class="mentoring_history_details">
+                            @if ($item->mentoring_type)
+                                <span>
+                                    <i class='bx {{ $item->mentoring_type === 'Work Review' ? 'bx-file-find' : 'bx-bulb' }}'></i>
+                                    {{ $item->mentoring_type }}
+                                </span>
+                            @endif
+
                             <span>
                                 <i class='bx bx-flag'></i>
                                 {{ $item->competition_stage }}
@@ -200,9 +276,30 @@
                             <span>
                                 <i class='bx bx-user'></i>
                                 Mentor:
-                                {{ $item->mentor ? 'Sudah ditugaskan' : 'Belum ditugaskan' }}
+                                {{ $item->mentor?->name ?? 'Belum ditugaskan' }}
                             </span>
                         </div>
+
+                        {{-- Topik (Brainstorming) / Tautan karya (Work Review) --}}
+                        @if ($item->brainstorming)
+                            <div class="mentoring_detail_box">
+                                <strong>Topik</strong>
+                                <p>{{ $item->brainstorming->topics }}</p>
+                            </div>
+                        @elseif ($item->workReview)
+                            <div class="mentoring_detail_box">
+                                <strong>Tautan Karya</strong>
+                                @if (\Illuminate\Support\Str::startsWith($item->workReview->work_link, ['http://', 'https://']))
+                                    <p>
+                                        <a href="{{ $item->workReview->work_link }}" target="_blank" rel="noopener noreferrer">
+                                            {{ $item->workReview->work_link }}
+                                        </a>
+                                    </p>
+                                @else
+                                    <p>{{ $item->workReview->work_link }}</p>
+                                @endif
+                            </div>
+                        @endif
 
                         @if ($item->notes)
                             <p class="mentoring_notes">
@@ -235,3 +332,45 @@
 
 </div>
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const type = document.getElementById('mentoring_type');
+    if (!type) return;
+
+    // Setiap jenis mentoring punya satu isian khusus.
+    const fields = {
+        'Brainstorming': {
+            box: document.getElementById('brainstorming_field'),
+            input: document.getElementById('topics'),
+            hint: 'Konsultasi awal untuk membahas ide atau topik karya.'
+        },
+        'Work Review': {
+            box: document.getElementById('work_review_field'),
+            input: document.getElementById('work_link'),
+            hint: 'Peninjauan draf karya yang sudah kamu tulis melalui tautan dokumen.'
+        }
+    };
+
+    const hint = document.getElementById('mentoring_type_hint');
+
+    function sync() {
+        Object.keys(fields).forEach(function (name) {
+            const active = type.value === name;
+            const field = fields[name];
+
+            field.box.hidden = !active;
+            // Isian yang tidak aktif dinonaktifkan agar tidak ikut terkirim / divalidasi browser.
+            field.input.disabled = !active;
+            field.input.required = active;
+        });
+
+        hint.textContent = fields[type.value] ? fields[type.value].hint : '';
+    }
+
+    type.addEventListener('change', sync);
+    sync();
+});
+</script>
+@endpush

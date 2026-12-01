@@ -31,4 +31,21 @@ class Batch extends Model
     {
         return $this->hasMany(MentoringRequest::class, 'batch_id', 'batch_id');
     }
+
+    /**
+     * Batch yang periodenya sedang berjalan hari ini
+     * (schedule_open <= hari ini <= schedule_close).
+     */
+    public function scopeActive($query)
+    {
+        $today = today()->toDateString();
+
+        return $query->whereDate('schedule_open', '<=', $today)
+            ->whereDate('schedule_close', '>=', $today);
+    }
+
+    public static function current(): ?self
+    {
+        return static::active()->orderByDesc('schedule_open')->first();
+    }
 }

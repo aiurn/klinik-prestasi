@@ -34,6 +34,9 @@
     {{-- NAVBAR --}}
     @include('mahasiswa.partials.navbar')
 
+    {{-- LATAR GELAP (hanya tampil di layar kecil saat menu terbuka) --}}
+    <div class="sidebar_backdrop" id="sidebarBackdrop"></div>
+
     {{-- KONTEN HALAMAN --}}
     <main class="main_content">
         @yield('content')

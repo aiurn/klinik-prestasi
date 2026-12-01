@@ -23,7 +23,7 @@ class AdminDashboardController extends Controller
                 ->count(),
             'teams' => Team::count(),
             'pending_responses' => Response::where('status', 'Pending')->count(),
-            'new_mentoring' => MentoringRequest::where('mentoring_status', 'Diajukan')->count(),
+            'new_mentoring' => MentoringRequest::where('mentoring_status', MentoringRequest::STATUS_SUBMITTED)->count(),
         ];
 
         $data['latestMentoring'] = MentoringRequest::with(['team.competition', 'mentor'])
@@ -34,7 +34,7 @@ class AdminDashboardController extends Controller
         // Beban mentoring: jumlah permintaan yang belum Closed per mentor.
         $data['mentorLoad'] = Mentor::withCount([
             'mentoringRequests as active_requests_count' => function ($query) {
-                $query->where('mentoring_status', '!=', 'Closed');
+                $query->where('mentoring_status', '!=', MentoringRequest::STATUS_CLOSED);
             },
         ])
             ->orderByDesc('active_requests_count')

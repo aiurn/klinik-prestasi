@@ -15,6 +15,20 @@ class MentoringRequest extends Model
     public $incrementing = true;
     protected $keyType = 'int';
 
+    // Nilai ini harus sama dengan enum pada migration mentoring_requests.
+    public const STATUS_SUBMITTED = 'Diajukan';
+    public const STATUS_SEARCHING = 'Sedang dicarikan mentor';
+    public const STATUS_CLOSED = 'Closed';
+
+    public const STATUSES = [
+        self::STATUS_SUBMITTED,
+        self::STATUS_SEARCHING,
+        self::STATUS_CLOSED,
+    ];
+
+    public const TYPE_BRAINSTORMING = 'Brainstorming';
+    public const TYPE_WORK_REVIEW = 'Work Review';
+
     protected $fillable = [
         'team_id',
         'mentor_id',
@@ -48,5 +62,22 @@ class MentoringRequest extends Model
     public function workReview()
     {
         return $this->hasOne(WorkReview::class, 'mentoring_request_id', 'mentoring_request_id');
+    }
+
+    /**
+     * Jenis layanan: Work Review, Brainstorming, atau null bila belum ada.
+     * (Relasi workReview / brainstorming sebaiknya sudah di-eager-load.)
+     */
+    public function getMentoringTypeAttribute(): ?string
+    {
+        if ($this->workReview) {
+            return self::TYPE_WORK_REVIEW;
+        }
+
+        if ($this->brainstorming) {
+            return self::TYPE_BRAINSTORMING;
+        }
+
+        return null;
     }
 }

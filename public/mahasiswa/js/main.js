@@ -1,80 +1,77 @@
 document.addEventListener('DOMContentLoaded', function () {
 
     // =====================================
-    // 1. MENGAMBIL ELEMEN SIDEBAR
+    // ELEMEN
     // =====================================
 
-    const sidebar = document.querySelector('.sidebar');
-
-    const sidebarOpen = document.querySelector('#sidebarOpen');
-
-    const sidebarClose = document.querySelector('.collapse_sidebar');
-
-    const sidebarExpand = document.querySelector('.expand_sidebar');
-
+    const sidebar  = document.getElementById('sidebar');
+    const toggle   = document.getElementById('sidebarToggle');
+    const backdrop = document.getElementById('sidebarBackdrop');
     const submenuItems = document.querySelectorAll('.submenu_item');
 
-
-    // Pastikan sidebar tersedia
     if (!sidebar) return;
 
+    // Layar kecil: menu berupa panel (class "open").
+    // Layar besar: menu selalu tampil, tombol hanya melipatnya menjadi ikon (class "close").
+    const mobileQuery = window.matchMedia('(max-width: 768px)');
 
-    // =====================================
-    // 2. TOMBOL MEMBUKA SIDEBAR
-    // =====================================
+    const isMobile = () => mobileQuery.matches;
 
-    if (sidebarOpen) {
-        sidebarOpen.addEventListener('click', function () {
-            sidebar.classList.toggle('close');
-        });
-    }
-
-
-    // =====================================
-    // 3. TOMBOL COLLAPSE SIDEBAR
-    // =====================================
-
-    if (sidebarClose) {
-        sidebarClose.addEventListener('click', function () {
-            sidebar.classList.add('close', 'hoverable');
-        });
-    }
+    const isOpen = () => isMobile()
+        ? sidebar.classList.contains('open')
+        : !sidebar.classList.contains('close');
 
 
     // =====================================
-    // 4. TOMBOL EXPAND SIDEBAR
+    // BUKA / TUTUP (hanya lewat klik)
     // =====================================
 
-    if (sidebarExpand) {
-        sidebarExpand.addEventListener('click', function () {
-            sidebar.classList.remove('close', 'hoverable');
-        });
-    }
-
-
-    // =====================================
-    // 5. EFEK HOVER SIDEBAR
-    // =====================================
-
-    sidebar.addEventListener('mouseenter', function () {
-
-        if (sidebar.classList.contains('hoverable')) {
-            sidebar.classList.remove('close');
+    function render(open) {
+        if (isMobile()) {
+            sidebar.classList.toggle('open', open);
+            document.body.classList.toggle('sidebar_open', open);
+        } else {
+            sidebar.classList.toggle('close', !open);
         }
 
-    });
-
-    sidebar.addEventListener('mouseleave', function () {
-
-        if (sidebar.classList.contains('hoverable')) {
-            sidebar.classList.add('close');
+        if (toggle) {
+            toggle.setAttribute('aria-expanded', String(open));
         }
+    }
 
+    if (toggle) {
+        toggle.addEventListener('click', function () {
+            render(!isOpen());
+        });
+    }
+
+    // Klik latar gelap atau tekan Esc menutup menu di layar kecil.
+    if (backdrop) {
+        backdrop.addEventListener('click', function () {
+            render(false);
+        });
+    }
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && isMobile() && isOpen()) {
+            render(false);
+            toggle?.focus();
+        }
     });
+
+    // Hanya bereaksi saat melewati batas ukuran layar (bukan setiap resize,
+    // sehingga perubahan tinggi layar/address bar HP tidak menutup menu).
+    mobileQuery.addEventListener('change', function () {
+        sidebar.classList.remove('open', 'close');
+        document.body.classList.remove('sidebar_open');
+        render(!isMobile());
+    });
+
+    render(!isMobile());
 
 
     // =====================================
-    // 6. SUBMENU
+    // SUBMENU
     // =====================================
 
     // Buka otomatis submenu jika memiliki anak yang aktif
@@ -89,6 +86,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         item.addEventListener('click', function () {
 
+            // Mode ikon: submenu tidak terlihat, jadi lebarkan menu dulu.
+            if (!isMobile() && sidebar.classList.contains('close')) {
+                render(true);
+            }
+
             // Tutup submenu lainnya
             submenuItems.forEach(function (otherItem) {
                 if (otherItem !== item) {
@@ -102,25 +104,5 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
     });
-
-
-    // =====================================
-    // 7. RESPONSIVE SIDEBAR
-    // =====================================
-
-    function checkScreenSize() {
-
-        if (window.innerWidth < 768) {
-            sidebar.classList.add('close');
-            sidebar.classList.remove('hoverable');
-        } else {
-            sidebar.classList.remove('close', 'hoverable');
-        }
-
-    }
-
-    checkScreenSize();
-
-    window.addEventListener('resize', checkScreenSize);
 
 });

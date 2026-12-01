@@ -87,6 +87,10 @@
                                 <span class="badge bg-info">
                                     {{ $mentoringRequest->mentoring_status }}
                                 </span>
+                            @elseif ($mentoringRequest->mentoring_status == 'Closed')
+                                <span class="badge bg-success">
+                                    {{ $mentoringRequest->mentoring_status }}
+                                </span>
                             @else
                                 <span class="badge bg-secondary">
                                     {{ $mentoringRequest->mentoring_status }}

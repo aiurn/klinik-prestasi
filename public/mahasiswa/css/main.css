@@ -72,6 +72,7 @@ body {
     display: flex;
     align-items: center;
     gap: 22px;
+    flex-shrink: 0;
 }
 
 .navbar_content i {
@@ -114,8 +115,21 @@ body {
 
 .menu_content {
     position: relative;
+    display: flex;
+    flex-direction: column;
     min-height: 100%;
-    padding-bottom: 100px;
+}
+
+.sidebar_main {
+    margin-bottom: 16px;
+}
+
+/* Footer menempel di bawah bila layar cukup tinggi; bila layar pendek,
+   ikut bergulir bersama menu (tidak pernah menimpa menu lain). */
+.sidebar_footer {
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 
@@ -270,55 +284,6 @@ body {
 
 
 /* =========================================
-   8. BOTTOM CONTENT
-========================================= */
-
-.bottom_content {
-    position: fixed;
-    bottom: 20px;
-    left: 0;
-
-    width: 260px;
-    padding: 0 15px;
-
-    cursor: pointer;
-    transition: all 0.4s ease;
-}
-
-.bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 12px 15px;
-
-    color: var(--white-color);
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.bottom span {
-    font-size: 13px;
-}
-
-.bottom i {
-    font-size: 20px;
-}
-
-.sidebar.close .bottom_content {
-    width: 80px;
-    padding: 0 10px;
-}
-
-.sidebar.close .bottom span {
-    display: none;
-}
-
-.sidebar.hoverable .collapse_sidebar {
-    display: none;
-}
-
-
-/* =========================================
    9. MAIN CONTENT
 ========================================= */
 
@@ -344,23 +309,73 @@ body {
    10. RESPONSIVE
 ========================================= */
 
-#sidebarOpen {
-    display: none;
+/* Tombol tunggal buka/tutup menu (klik, tanpa hover) */
+.sidebar_toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--primary-color);
     font-size: 25px;
     cursor: pointer;
-    color: var(--primary-color);
+
+    transition: background-color 0.2s ease;
 }
 
+.sidebar_toggle:hover {
+    background-color: #f1f5ff;
+}
+
+.sidebar_toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.sidebar_backdrop {
+    display: none;
+}
+
+/* Layar kecil: menu tersembunyi secara bawaan (murni CSS, jadi tidak
+   berkedip saat halaman dimuat) dan muncul sebagai panel di atas konten. */
 @media screen and (max-width: 768px) {
 
     .sidebar {
-        left: 0;
+        left: -100%;
         width: 260px;
     }
 
-    .sidebar.close {
-        left: -100%;
-        width: 260px;
+    .sidebar.open {
+        left: 0;
+        box-shadow: 0 0 40px rgba(15, 23, 42, 0.35);
+    }
+
+    .sidebar_backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        background: rgba(15, 23, 42, 0.45);
+
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .sidebar.open ~ .sidebar_backdrop {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    body.sidebar_open {
+        overflow: hidden;
     }
 
     .navbar {
@@ -369,30 +384,9 @@ body {
         padding: 0 18px;
     }
 
-    #sidebarOpen {
-        display: block;
-    }
-
     .main_content {
         margin-left: 0;
         padding: 90px 18px 25px;
-    }
-
-    .sidebar.close ~ .main_content {
-        margin-left: 0;
-    }
-
-    .sidebar.close ~ .navbar {
-        left: 0;
-        width: 100%;
-    }
-
-    .bottom_content {
-        left: 0;
-    }
-
-    .sidebar.close .bottom_content {
-        left: -100%;
     }
 }
 
@@ -404,13 +398,16 @@ body {
 .logo_item {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 12px;
+
+    /* min-width: 0 membuat judul bisa menyusut (ellipsis) alih-alih
+       menabrak profil di sebelah kanan */
+    flex: 1;
+    min-width: 0;
 }
 
-.logo_item #sidebarOpen {
-    font-size: 25px;
-    color: var(--primary-color);
-    cursor: pointer;
+.page_heading {
+    min-width: 0;
 }
 
 .page_heading h5 {
@@ -418,6 +415,10 @@ body {
     font-size: 16px;
     font-weight: 600;
     color: var(--text-dark);
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .breadcrumb {
@@ -425,6 +426,9 @@ body {
     align-items: center;
     gap: 5px;
     margin-top: 3px;
+
+    white-space: nowrap;
+    overflow: hidden;
 
     font-size: 11px;
     color: var(--text-color);
@@ -2161,8 +2165,8 @@ body {
 }
 
 .mentoring_status.closed {
-    background: #f0f1f5;
-    color: #777;
+    background: #e6f7ee;
+    color: #1e8a4c;
 }
 
 .mentoring_history_details {
@@ -2420,4 +2424,73 @@ a.profile_info {
     height: 1px;
     background: #edf0f5;
     margin: 26px 0;
+}
+
+
+@media screen and (max-width: 480px) {
+    .breadcrumb {
+        display: none;
+    }
+
+    .page_heading h5 {
+        font-size: 15px;
+    }
+}
+
+
+/* =========================================
+   MENTORING: jenis layanan, detail
+========================================= */
+
+.mentoring_alert.info {
+    background: #edf2ff;
+    color: #3559c7;
+}
+
+.mentoring_form_group[hidden] {
+    display: none !important;
+}
+
+.form_hint {
+    display: block;
+    margin-top: 6px;
+    color: #999;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.form_hint:empty {
+    display: none;
+}
+
+.mentoring_detail_box {
+    margin-top: 13px;
+    padding: 10px 12px;
+    background: #f8f9fc;
+    border-left: 3px solid #4070F4;
+    border-radius: 7px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.mentoring_detail_box strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #303749;
+    font-size: 11px;
+}
+
+.mentoring_detail_box p {
+    margin: 0;
+    word-break: break-word;
+}
+
+.mentoring_detail_box a {
+    color: #4070F4;
+    text-decoration: none;
+}
+
+.mentoring_detail_box a:hover {
+    text-decoration: underline;
 }

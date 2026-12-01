@@ -6,8 +6,8 @@
 <script>
     $.widget.bridge('uibutton', $.ui.button)
 </script>
-<!-- Bootstrap 4 -->
-<script src="{{ asset('assets/admin_lte/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<!-- Bootstrap 5.3.3 (bundle = sudah termasuk Popper). Satu-satunya Bootstrap JS. -->
+<script src="{{ asset('assets/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 <!-- ChartJS -->
 <script src="{{ asset('assets/admin_lte/plugins/chart.js/Chart.min.js') }}"></script>
 <!-- Sparkline -->
@@ -20,11 +20,6 @@
 <!-- daterangepicker -->
 <script src="{{ asset('assets/admin_lte/plugins/moment/moment.min.js') }}"></script>
 <script src="{{ asset('assets/admin_lte/plugins/daterangepicker/daterangepicker.js') }}"></script>
-<!-- Tempusdominus Bootstrap 4 -->
-<script src="{{ asset('assets/admin_lte/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js') }}">
-</script>
-<!-- Summernote -->
-<script src="{{ asset('assets/admin_lte/plugins/summernote/summernote-bs4.min.js') }}"></script>
 <!-- overlayScrollbars -->
 <script src="{{ asset('assets/admin_lte/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js') }}"></script>
 <!-- AdminLTE App -->
@@ -32,8 +27,6 @@
 
 {{-- Demo dan Dashboard JS tidak dimuat secara global --}}
 
-<!-- Bootstrap Js -->
-<script src="{{ asset('assets/bootstrap/js/bootstrap.min.js') }}"></script>
 {{-- jQuery --}}
 {{-- <script src="{{ asset('assets/jquery/jquery-3.7.1.min.js') }}"></script> --}}
 {{-- datatable --}}
@@ -61,9 +54,6 @@
 {{-- fullcalendar --}}
 <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
 <script src='https://cdn.jsdelivr.net/npm/@fullcalendar/bootstrap5@6.1.15/index.global.min.js'></script>
-{{-- popper bootstrap (hanya karena pake file bootstrap 4 versi min.js) --}}
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js" integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" crossorigin="anonymous"></script>
 
 
 <script>

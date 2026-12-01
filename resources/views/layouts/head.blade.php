@@ -5,13 +5,8 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="{{ asset('assets/admin_lte/plugins/fontawesome-free/css/all.min.css') }}">
     {{-- <link rel="stylesheet" href="{{ asset('assets/fontawesome/css/all.min.css') }}"> --}}
-    <!-- Bootstrap -->
-    <link rel="stylesheet" href="{{ asset('assets/bootstrap/css/bootstrap.css') }}">
     <!-- Ionicons -->
     <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-    <!-- Tempusdominus Bootstrap 4 -->
-    <link rel="stylesheet"
-        href="{{ asset('assets/admin_lte/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css') }}">
     <!-- iCheck -->
     <link rel="stylesheet" href="{{ asset('assets/admin_lte/plugins/icheck-bootstrap/icheck-bootstrap.min.css') }}">
     <!-- JQVMap -->
@@ -23,10 +18,10 @@
         href="{{ asset('assets/admin_lte/plugins/overlayScrollbars/css/OverlayScrollbars.min.css') }}">
     <!-- Daterange picker -->
     <link rel="stylesheet" href="{{ asset('assets/admin_lte/plugins/daterangepicker/daterangepicker.css') }}">
-    <!-- summernote -->
-    <link rel="stylesheet" href="{{ asset('assets/admin_lte/plugins/summernote/summernote-bs4.min.css') }}">
 
-    {{-- bootstrap --}}
+    {{-- Bootstrap 5.3.3: SATU-SATUNYA versi Bootstrap di aplikasi ini.
+         Semua view memakai sintaks Bootstrap 5 (data-bs-*, me-*, fw-*, btn-close).
+         Sengaja dimuat setelah AdminLTE (yang dibuat untuk BS4) agar tampilan tetap sama. --}}
     <link rel="stylesheet" href="{{ asset('assets/bootstrap/css/bootstrap.css') }}">
     {{-- fontawesome --}}
     <link rel="stylesheet" href="{{ asset('assets/fontawesome/css/all.min.css') }}">

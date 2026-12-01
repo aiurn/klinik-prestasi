@@ -10,6 +10,7 @@ use App\Models\Team;
 use App\Models\WorkReview;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use App\Mail\MentorAssignedMail;
 use Illuminate\Support\Facades\Mail;
 
@@ -17,11 +18,8 @@ class MentoringRequestController extends Controller
 {
     private function isBatchOpen()
     {
-        $batch = Batch::where('year', date('Y'))->first();
-
-        return $batch &&
-            date('Y-m-d') >= $batch->schedule_open &&
-            date('Y-m-d') <= $batch->schedule_close;
+        // Batch aktif = periodenya sedang berjalan hari ini.
+        return Batch::current() !== null;
     }
 
     /**
@@ -37,11 +35,7 @@ class MentoringRequestController extends Controller
             'workReview'
         ])->get();
 
-        $batch = Batch::where('year', date('Y'))->first();
-
-        $data['isBatchOpen'] = $batch &&
-            date('Y-m-d') >= $batch->schedule_open &&
-            date('Y-m-d') <= $batch->schedule_close;
+        $data['isBatchOpen'] = $this->isBatchOpen();
 
         $data['page_title'] = 'Mentoring Requests';
 
@@ -66,7 +60,7 @@ class MentoringRequestController extends Controller
 
         $data['mentors'] = Mentor::all();
 
-        $data['batches'] = Batch::where('year', date('Y'))->get();
+        $data['batches'] = Batch::active()->get();
 
         $data['page_title'] = 'Create Mentoring Request';
 
@@ -97,7 +91,7 @@ class MentoringRequestController extends Controller
                 'before_or_equal:' . $batch->schedule_close,
             ],
             'competition_stage' => 'required|string|max:100',
-            'mentoring_status' => 'required|in:Diajukan,Sedang dicarikan mentor,Closed',
+            'mentoring_status' => ['required', Rule::in(MentoringRequest::STATUSES)],
             'notes' => 'nullable|string',
             'mentoring_type' => 'required|in:Work Review,Brainstorming',
             'work_link' => 'required_if:mentoring_type,Work Review|nullable|url|max:255',
@@ -207,7 +201,7 @@ class MentoringRequestController extends Controller
             'batch_id' => 'nullable|exists:batches,batch_id',
             'deadline' => 'required|date',
             'competition_stage' => 'required|string|max:100',
-            'mentoring_status' => 'required|in:Diajukan,Sedang dicarikan mentor,Closed',
+            'mentoring_status' => ['required', Rule::in(MentoringRequest::STATUSES)],
             'notes' => 'nullable|string',
             'mentoring_type' => 'required|in:Work Review,Brainstorming',
             'work_link' => 'required_if:mentoring_type,Work Review|nullable|url|max:255',
@@ -352,7 +346,7 @@ class MentoringRequestController extends Controller
 
         // Assign mentor dan update status
         $mentoringRequest->mentor_id = $data['mentor_id'];
-        $mentoringRequest->mentoring_status = 'Sedang dicarikan mentor';
+        $mentoringRequest->mentoring_status = MentoringRequest::STATUS_SEARCHING;
         $mentoringRequest->save();
 
         // Ambil data mentor terbaru

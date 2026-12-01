@@ -3,7 +3,10 @@
     {{-- BAGIAN KIRI: TOGGLE DAN JUDUL HALAMAN --}}
     <div class="logo_item">
 
-        <i class="bx bx-menu" id="sidebarOpen"></i>
+        <button type="button" class="sidebar_toggle" id="sidebarToggle"
+                aria-label="Buka/tutup menu" aria-controls="sidebar" aria-expanded="true">
+            <i class="bx bx-menu"></i>
+        </button>
 
         <div class="page_heading">
             <h5>@yield('title', 'Dashboard')</h5>
