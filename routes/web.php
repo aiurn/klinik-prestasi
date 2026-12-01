@@ -117,11 +117,26 @@ Route::middleware('auth')->group(function () {
 
             Route::get('/posts/{postId}', [PostMahasiswaController::class, 'show'])
                 ->name('posts.show');
+                
+            Route::get('/posts/{postId}/edit', [PostMahasiswaController::class, 'edit'])
+                ->name('posts.edit');
+
+            Route::put('/posts/{postId}', [PostMahasiswaController::class, 'update'])
+                ->name('posts.update');
+
+            Route::delete('/posts/{postId}', [PostMahasiswaController::class, 'destroy'])
+                ->name('posts.destroy');
 
             Route::post('/posts/{postId}/responses/{responseId}/accept', [PostMahasiswaController::class, 'accept'])
                 ->name('posts.responses.accept');
 
             Route::post('/posts/{postId}/responses/{responseId}/reject', [PostMahasiswaController::class, 'reject'])
                 ->name('posts.responses.reject');
+
+            Route::get('/posts/{postId}/edit', [PostMahasiswaController::class, 'edit'])
+                ->name('posts.edit');
+
+            Route::put('/posts/{postId}', [PostMahasiswaController::class, 'update'])
+                ->name('posts.update');
         });
 });
