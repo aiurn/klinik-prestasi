@@ -28,7 +28,7 @@
         </a> --}}
 
         {{-- PROFIL MAHASISWA --}}
-        <div class="profile_info">
+        <a href="{{ route('mahasiswa.profile.edit') }}" class="profile_info" title="Profil Saya">
 
             <div class="profile_icon">
                 <i class="bx bx-user-circle"></i>
@@ -43,7 +43,7 @@
                     Mahasiswa
                 </span>
             </div>
-        </div>
+        </a>
 
     </div>
 </nav>

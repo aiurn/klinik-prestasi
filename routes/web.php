@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BatchController;
 use App\Http\Controllers\CompetitionController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\Mahasiswa\MentoringRequestMahasiswaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Mahasiswa\DashboardController;
 use App\Http\Controllers\Mahasiswa\PostMahasiswaController;
+use App\Http\Controllers\Mahasiswa\ProfileMahasiswaController;
 
 // Authentication
 Route::middleware('guest')->group(function () {
@@ -42,9 +44,8 @@ Route::middleware('auth')->group(function () {
         // ->name('admin.')
         ->middleware('role:admin')
         ->group(function () {
-            Route::get('/dashboard', function () {
-                return view('admin.dashboard');
-            })->name('dashboard');
+            Route::get('/dashboard', [AdminDashboardController::class, 'index'])
+                ->name('dashboard');
 
             Route::resource('competitions', CompetitionController::class);
             Route::resource('faculties', FacultyController::class);
@@ -76,6 +77,16 @@ Route::middleware('auth')->group(function () {
 
             Route::get('/dashboard', [DashboardController::class, 'index'])
                 ->name('dashboard');
+
+            // Profil saya
+            Route::get('/profile', [ProfileMahasiswaController::class, 'edit'])
+                ->name('profile.edit');
+
+            Route::put('/profile', [ProfileMahasiswaController::class, 'update'])
+                ->name('profile.update');
+
+            Route::put('/profile/password', [ProfileMahasiswaController::class, 'updatePassword'])
+                ->name('profile.password');
 
             // Buat kompetisi
             Route::get('/competitions/create', [CompetitionMahasiswaController::class, 'create'])

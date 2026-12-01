@@ -1,31 +1,24 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
 
-    {{-- Brand Logo --}}
+    {{-- Brand (garis pemisah ada di CSS: .brand-link border-bottom) --}}
     <a href="{{ route('dashboard') }}" class="brand-link">
-        <span class="brand-text font-weight-light">
-            <b>Klinik Prestasi</b>
+        <img src="{{ asset('mahasiswa/images/logo-forces.png') }}" alt="Logo FORCES IPB" class="brand-logo">
+        <span class="brand-text">
+            <span class="brand-title">Klinik Prestasi</span>
+            <span class="brand-sub">FORCES IPB</span>
         </span>
     </a>
 
     {{-- Sidebar --}}
     <div class="sidebar">
 
-        {{-- User Panel --}}
-        <div class="user-panel mt-3 pb-3 mb-3 d-flex">
-            <div class="image">
-                <img
-                    src="{{ asset('assets/img/profile.jpg') }}"
-                    class="img-circle elevation-2"
-                    alt="User Image"
-                >
-            </div>
-
-            <div class="info">
-                <a href="#" class="d-block">
-                    {{ auth()->user()->username }}
-                </a>
-                <small class="text-light">Administrator</small>
-            </div>
+        {{-- Profil admin (garis pemisah ada di CSS: .sidebar-user border-bottom) --}}
+        <div class="sidebar-user">
+            <span class="sidebar-user__avatar">{{ mb_substr(auth()->user()->name, 0, 1) }}</span>
+            <span class="sidebar-user__info">
+                <span class="sidebar-user__name">{{ auth()->user()->name }}</span>
+                <span class="sidebar-user__role">Administrator</span>
+            </span>
         </div>
 
         {{-- Sidebar Menu --}}
@@ -36,6 +29,8 @@
                 role="menu"
                 data-accordion="false"
             >
+
+                <li class="nav-header">Main</li>
 
                 {{-- DASHBOARD --}}
                 <li class="nav-item">
@@ -49,6 +44,8 @@
                 </li>
 
 
+                <li class="nav-header">Management</li>
+
                 {{-- USER MANAGEMENT --}}
                 @php
                     $userManagementRoutes = [
@@ -60,7 +57,7 @@
                 @endphp
 
                 <li class="nav-item has-treeview {{ $isUserManagementActive ? 'menu-open' : '' }}">
-                    <a href="#" class="nav-link {{ $isUserManagementActive ? 'active' : '' }}">
+                    <a href="#" class="nav-link">
                         <i class="nav-icon fas fa-users"></i>
                         <p>
                             User Management
@@ -109,7 +106,7 @@
                 @endphp
 
                 <li class="nav-item has-treeview {{ $isMasterDataActive ? 'menu-open' : '' }}">
-                    <a href="#" class="nav-link {{ $isMasterDataActive ? 'active' : '' }}">
+                    <a href="#" class="nav-link">
                         <i class="nav-icon fas fa-database"></i>
                         <p>
                             Master Data
@@ -177,7 +174,7 @@
                 @endphp
 
                 <li class="nav-item has-treeview {{ $isCompetitionActive ? 'menu-open' : '' }}">
-                    <a href="#" class="nav-link {{ $isCompetitionActive ? 'active' : '' }}">
+                    <a href="#" class="nav-link">
                         <i class="nav-icon fas fa-trophy"></i>
                         <p>
                             Competition Management
@@ -241,6 +238,8 @@
                 </li>
 
 
+                <li class="nav-header">Mentoring</li>
+
                 {{-- MENTORING MANAGEMENT --}}
                 <li class="nav-item">
                     <a
@@ -254,23 +253,13 @@
 
 
                 {{-- LOGOUT --}}
-                <li class="nav-item mt-3">
-                    <a
-                        href="#"
-                        class="nav-link"
-                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
-                    >
-                        <i class="nav-icon fas fa-sign-out-alt"></i>
-                        <p>Logout</p>
-                    </a>
-
-                    <form
-                        id="logout-form"
-                        action="{{ route('logout') }}"
-                        method="POST"
-                        style="display: none;"
-                    >
+                <li class="nav-item sidebar-logout">
+                    <form action="{{ route('logout') }}" method="POST" class="m-0">
                         @csrf
+                        <button type="submit" class="nav-link">
+                            <i class="nav-icon fas fa-sign-out-alt"></i>
+                            <p>Logout</p>
+                        </button>
                     </form>
                 </li>
 

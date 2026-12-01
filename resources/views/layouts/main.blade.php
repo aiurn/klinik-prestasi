@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 
 @include('layouts.head')
 
-<body>
+<body class="hold-transition sidebar-mini layout-fixed">
 
     <div class="wrapper">
         <!-- Navbar -->

@@ -142,7 +142,8 @@
 
             {{-- PROFIL --}}
             <li class="item">
-                <a href="#" class="nav_link">
+                <a href="{{ route('mahasiswa.profile.edit') }}"
+                   class="nav_link {{ request()->routeIs('mahasiswa.profile.*') ? 'active' : '' }}">
                     <span class="navlink_icon">
                         <i class="bx bx-user"></i>
                     </span>
